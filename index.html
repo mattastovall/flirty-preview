@@ -1005,7 +1005,7 @@
         <div class="sub-header">
           <button class="back-btn" onclick="closeOverlay('twinPreviewOverlay')">←</button>
           <div>
-            <div style="font-family:var(--font-display);font-size:25px;letter-spacing:-0.03em;line-height:1;" id="twinChatTitle">Maya's Digital Twin</div>
+            <div style="font-family:var(--font-display);font-size:25px;letter-spacing:-0.03em;line-height:1;" id="twinChatTitle">Digital Twin</div>
             <div style="font-size:11.5px;color:var(--ivory-60);margin-top:2px;">Sandbox Preview · Verified Profile</div>
           </div>
         </div>
@@ -1131,7 +1131,7 @@
   let voiceState = 'speaking'; // 'speaking' | 'listening' | 'thinking' | 'idle'
   let voiceMuted = false;
   let showCaptions = true;
-  let voiceCaption = `“Maya’s Twin clicked with yours on dry humor and slow Sundays. Want to talk through her dossier?”`;
+  let voiceCaption = null;
 
   function syncChromeTheme() {
     document.getElementById('statusBar').classList.toggle('light-mode', surface === 'messages');
@@ -1167,8 +1167,9 @@
   }
 
   function renderCompanionVoiceTab() {
-    const isWoman = persona === 'woman_free';
-    const matchFirst = isWoman ? 'Daniel' : 'Maya';
+    const drop = currentDrop();
+    const matchFirst = drop.first;
+    const caption = voiceCaption ?? `“${matchFirst}’s Twin clicked with yours on ${drop.hook ?? 'dry humor and slow Sundays'}. Want to talk through the dossier?”`;
     const isLive = voiceState !== 'idle';
 
     if (!isLive) {
@@ -1208,7 +1209,7 @@
     };
 
     const subtitleHtml = showCaptions
-      ? `<div class="voice-subtitle">${voiceCaption}</div>`
+      ? `<div class="voice-subtitle">${caption}</div>`
       : `<div class="voice-subtitle" style="opacity:0.38;font-size:14px;">Captions hidden</div>`;
 
     document.getElementById('tab-companion-voice').innerHTML = `
@@ -1271,8 +1272,7 @@
   function toggleVoiceCall() {
     voiceState = (voiceState === 'idle') ? 'speaking' : 'idle';
     if (voiceState === 'speaking') {
-      const matchFirst = persona === 'woman_free' ? 'Daniel' : 'Maya';
-      voiceCaption = `“Hey — ${matchFirst}’s Twin clicked with yours this week. Want to talk it through?”`;
+      voiceCaption = null;
     }
     renderCompanionVoiceTab();
   }
@@ -1295,6 +1295,20 @@
   }
 
   const femaleDrops = [
+    {
+      name: 'Sofia, 34',
+      first: 'Sofia',
+      sub: 'Austin · Floral Designer · 3 mi',
+      img: './profile-portraits/15-woman-34.png',
+      score: '94%',
+      hook: 'record-store detours and dinners that go late',
+      blurb: 'Your Twins planned the same Saturday: a record-store detour, a long dinner, and a walk home with no rush.',
+      about: 'I arrange flowers for a living and make a dangerously good Sunday salsa. My perfect first date starts with one drink and turns into dinner because neither of us wants to leave.',
+      interests: ['Vinyl', 'Dinner parties', 'Flower markets', 'Long walks'],
+      why: 'Both Twins like dates that leave room for conversation and want a partner who follows through.',
+      consideration: 'Sofia works some Saturdays during wedding season. Sunday evenings are usually hers.',
+      opener: '“You get one record for the whole dinner party. What are we putting on?”'
+    },
     { name: 'Maya, 28', first: 'Maya', sub: 'Austin · Architect · 2 mi', img: './profile-portraits/09-woman-28.png', score: '91%', blurb: 'Your Twins clicked on dry humor, unhurried Sunday mornings, and building something real without forcing the spark.' },
     { name: 'Elena, 27', first: 'Elena', sub: 'Austin · Creative Director · 3 mi', img: './profile-portraits/08-woman-27.png', score: '89%', blurb: 'Your Twins bonded over late-night cooking, film photography, and preferring depth over small talk.' },
     { name: 'Hannah, 29', first: 'Hannah', sub: 'Austin · Pediatric Resident · 4 mi', img: './profile-portraits/10-woman-29.png', score: '93%', blurb: 'Both Twins aligned fast on family values, spontaneous weekend trips, and direct communication.' },
@@ -1353,9 +1367,9 @@
 
     const expandedDossierHtml = (isWoman || isPaid) && dossierExpanded
       ? `<div style="padding:0 2px 14px;display:flex;flex-direction:column;gap:8px;">
-          <div class="dossier-line"><strong>Why you clicked:</strong> Both Twins traded dry jokes within two turns and aligned on wanting an intentional, low-drama relationship.</div>
-          <div class="dossier-line"><strong>Worth exploring:</strong> ${matchFirst} travels ~1 week/month for work.</div>
-          <div class="dossier-line"><strong>Opener idea:</strong> “My Twin says you have a controversial coffee order — spill.”</div>
+          <div class="dossier-line"><strong>Why you clicked:</strong> ${drop.why ?? 'Both Twins traded dry jokes within two turns and aligned on wanting an intentional, low-drama relationship.'}</div>
+          <div class="dossier-line"><strong>Worth exploring:</strong> ${drop.consideration ?? `${matchFirst} travels ~1 week/month for work.`}</div>
+          <div class="dossier-line"><strong>Opener idea:</strong> ${drop.opener ?? '“My Twin says you have a controversial coffee order — spill.”'}</div>
         </div>`
       : ``;
 
@@ -1525,9 +1539,8 @@
     const isWoman = persona === 'woman_free';
     const isPaid = persona === 'man_paid';
     const name = isWoman ? 'Maya' : 'Daniel';
-    const matchName = isWoman ? 'Daniel, 31' : 'Maya, 28';
-    const matchSub = isWoman ? 'Austin · Product Designer' : 'Austin · Architect';
-    const slug = isWoman ? 'daniel' : 'maya';
+    const drop = currentDrop();
+    const slug = drop.first.toLowerCase();
 
     const welcomeText = isWoman
       ? `Hey ${name} — it's your Flirty Companion. You're in, and your Founding Membership is complimentary on us. No subscriptions, no upsells.`
@@ -1540,15 +1553,15 @@
       <div class="imsg-bubble imsg-in">${welcomeText}</div>
       <div class="imsg-bubble imsg-out">Saved your contact!</div>
       <div class="imsg-timestamp">Today 7:00 PM</div>
-      <div class="imsg-bubble imsg-in">Thursday drop — your Twin clicked with ${matchName} on dry humor and slow Sundays. You have 24 hours to take a look:</div>
+      <div class="imsg-bubble imsg-in">Thursday drop — your Twin clicked with ${drop.name} on ${drop.hook ?? 'dry humor and slow Sundays'}. You have 24 hours to take a look:</div>
       <div class="imsg-link-card" onclick="setSurface('app');switchTab('matches');">
         <div class="imsg-link-hero" style="position:relative;overflow:hidden;">
-          <img src="${currentDrop().img}" alt="${matchName}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:0.72;" />
+          <img src="${drop.img}" alt="${drop.name}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:0.72;" />
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.18) 100%);"></div>
-          <span style="position:relative;z-index:2;font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.9;">${currentDrop().score} Twin Chemistry · 24h Window</span>
+          <span style="position:relative;z-index:2;font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.9;">${drop.score} Twin Chemistry · 24h Window</span>
           <div style="position:relative;z-index:2;">
-            <div style="font-family:var(--font-display);font-size:28px;letter-spacing:-0.03em;line-height:1;">${currentDrop().name}</div>
-            <div style="font-size:11.5px;opacity:0.85;margin-top:3px;">${currentDrop().sub}</div>
+            <div style="font-family:var(--font-display);font-size:28px;letter-spacing:-0.03em;line-height:1;">${drop.name}</div>
+            <div style="font-size:11.5px;opacity:0.85;margin-top:3px;">${drop.sub}</div>
           </div>
         </div>
         <div class="imsg-link-meta">
@@ -1638,7 +1651,7 @@
 
   function requestRealIntro() {
     closeOverlay('twinPreviewOverlay');
-    handleInterested(persona === 'woman_free' ? 'Daniel' : 'Maya');
+    handleInterested(currentDrop().first);
   }
 
   function handleInterested(name) {
@@ -1657,6 +1670,7 @@
     dossierExpanded = false;
     renderMatchesTab();
     renderMessages();
+    renderCompanionVoiceTab();
   }
 
   function openHumanChat(name) {
@@ -1770,7 +1784,7 @@
           <div>
             <div class="eyebrow" style="margin-bottom:8px;">About ${drop.first}</div>
             <div class="editorial-note">
-              Big on slow Sunday mornings, good espresso, and people who say what they mean. Looking for an actual partner to cook with, travel with, and laugh at ourselves along the way.
+              ${drop.about ?? 'Big on slow Sunday mornings, good espresso, and people who say what they mean. Looking for an actual partner to cook with, travel with, and laugh at ourselves along the way.'}
             </div>
           </div>
 
@@ -1798,12 +1812,7 @@
           <div>
             <div class="eyebrow" style="margin-bottom:8px;">Interests & Vibe</div>
             <div class="tag-list" style="margin-top:0;">
-              <span class="mini-tag">Dry humor</span>
-              <span class="mini-tag">Slow Sundays</span>
-              <span class="mini-tag">Architecture</span>
-              <span class="mini-tag">Espresso</span>
-              <span class="mini-tag">Film photography</span>
-              <span class="mini-tag">Travel</span>
+              ${(drop.interests ?? ['Dry humor', 'Slow Sundays', 'Architecture', 'Espresso', 'Film photography', 'Travel']).map(interest => `<span class="mini-tag">${interest}</span>`).join('')}
             </div>
           </div>
         </div>
