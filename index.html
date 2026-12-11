@@ -1,1844 +1,1006 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Flirty — Known Obsidian × Ivory Visual Sketch</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E090C">
+<title>Flirty iOS UI Sketch</title>
+<link rel="icon" href="./assets/Assets.xcassets/Brandmark.imageset/brandmark.svg" type="image/svg+xml">
 <style>
+  @font-face {
+    font-family: "Instrument Serif";
+    src: url("./assets/Fonts/InstrumentSerif-Regular.ttf") format("truetype");
+    font-display: swap;
+  }
+
   :root {
-    /* Known Primary Palette */
-    --bg: #000000;
-    --surface: #121110;
-    --surface-soft: rgba(255, 255, 255, 0.05);
-    --surface-sheet: #141312;
-    --ivory: #F3EFE6;
-    --ivory-80: rgba(243, 239, 230, 0.80);
-    --ivory-60: rgba(243, 239, 230, 0.60);
-    --ivory-40: rgba(243, 239, 230, 0.40);
-    --hairline: rgba(243, 239, 230, 0.11);
-    --badge-blue: #0064E0;
-    --orb-warmth: #D47A63;
-    --sage: #5FB384;
-
-    /* Known Liquid Glass */
-    --liquid-glass: rgba(65, 65, 65, 0.55);
-    --liquid-glass-hover: rgba(80, 80, 80, 0.65);
-    --liquid-glass-edges:
-      inset 0 0.5px 0 rgba(255, 255, 255, 0.30),
-      inset 0 1.5px 1px -0.5px rgba(255, 255, 255, 0.12),
-      inset 0 -0.5px 0 rgba(255, 255, 255, 0.30),
-      inset 0 -1.5px 1px -0.5px rgba(255, 255, 255, 0.12);
-    --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-
-    /* Known Font Stack */
-    --font-display: "Rhymes Text", "Instrument Serif", "Times New Roman", serif;
-    --font-body: "Switzer", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-
-    --imsg-blue: #007AFF;
-    --imsg-gray: #E9E9EB;
+    color-scheme: dark;
+    --plum: #0e090c;
+    --surface: #160f13;
+    --petal: #fff2f6;
+    --rose: #e74078;
+    --blush: #ed97b4;
+    --body: rgb(255 242 246 / 80%);
+    --secondary: rgb(255 242 246 / 65%);
+    --rule: rgb(255 242 246 / 11%);
+    --control: #5c4a54;
+    --warmth: #d47a63;
+    --glass: #30272d;
+    --serif: "Instrument Serif", Georgia, serif;
+    font: 16px/1.35 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    color: var(--petal);
+    background: #1e141a;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: var(--font-body);
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(110, 68, 52, 0.22) 0%, transparent 55%),
-      radial-gradient(ellipse at 80% 100%, rgba(40, 48, 72, 0.16) 0%, transparent 50%),
-      #060606;
-    color: var(--ivory);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 18px 16px 36px;
-    -webkit-font-smoothing: antialiased;
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: 22px; line-height: 1.24; font-weight: 650; }
+  h2 { font-size: 17px; line-height: 1.25; font-weight: 650; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { border: 0; background: transparent; cursor: pointer; padding: 0; text-align: inherit; }
+  button:disabled { opacity: .45; cursor: default; }
+  input, select, textarea { min-width: 0; accent-color: var(--rose); }
+  :focus-visible { outline: 2px solid var(--blush); outline-offset: 3px; }
+  ::selection { color: var(--plum); background: var(--blush); }
+  ::placeholder { color: var(--secondary); }
+  .icon { width: 1em; height: 1em; flex-shrink: 0; vertical-align: -.12em; }
+  .inline { display: inline-flex; align-items: center; gap: 8px; }
+  .preview {
+    width: min(100%, 496px);
+    margin-inline: auto;
+    padding: 16px 16px 22px;
   }
+  .preview-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
+  .preview-controls label, .preview-note { color: var(--secondary); font-size: 13px; }
+  .preview-controls select {
+    max-width: 100%; background: var(--surface); border: 1px solid var(--rule);
+    padding: 7px 10px; border-radius: 8px; font-size: 13px;
+  }
+  .preview-note { margin-top: 10px; }
+  .phone {
+    width: min(100%, 402px); height: min(874px, calc(100svh - 104px)); min-height: 500px;
+    margin: auto; position: relative; isolation: isolate; overflow: hidden;
+    display: flex; flex-direction: column;
+    background: var(--plum); border: 1px solid #4b3742; border-radius: 46px;
+  }
+  .status { height: 55px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 0 28px; font-size: 14px; font-weight: 650; }
+  .island { position: absolute; top: 12px; left: 50%; translate: -50%; background: #000; border-radius: 30px; width: 100px; height: 28px; }
+  .status .icon { width: 17px; height: 16px; }
+  .status-icons { display: flex; align-items: center; gap: 4px; }
+  .app { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .screen { flex: 1; min-height: 0; overflow: auto; padding: 12px 20px 16px; scrollbar-width: thin; scrollbar-color: var(--control) transparent; }
+  .glow { background-image: radial-gradient(circle 220px at 50% 0%, rgb(231 64 120 / 12%), transparent); }
+  .stack { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; }
+  .group { display: grid; gap: 12px; }
+  .heading, .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .row { width: 100%; min-height: 44px; }
+  .row-copy { flex: 1; min-width: 0; }
+  .row-copy > * { display: block; }
+  .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta { font-size: 13px; color: var(--secondary); }
+  .sub { font-size: 15px; line-height: 1.5; color: var(--secondary); }
+  .body { color: var(--body); }
+  .serif { font-family: var(--serif); font-weight: 400; line-height: 1.02; }
+  .rule { height: 1px; background: var(--rule); }
+  .primary, .quiet { min-height: 44px; font-size: 15px; text-align: center; }
+  .primary {
+    width: 100%; min-height: 48px; border-radius: 100px; padding: 10px 16px;
+    background: var(--rose); color: var(--plum); font-weight: 650;
+  }
+  .quiet { padding: 6px 0; width: fit-content; }
+  .center { text-align: center; }
+  .center .quiet { width: 100%; font-weight: 650; }
+  .primary:active { background: #d2386c; }
+  .panel { background: var(--surface); padding: 18px; border: 1px solid var(--rule); border-radius: 22px; }
+  .tabs { display: flex; flex: none; padding: 0 12px; border-top: 1px solid var(--rule); }
+  .tabs button { flex: 1; min-height: 52px; text-align: center; color: var(--secondary); font-size: 12px; font-weight: 650; }
+  .tabs [aria-current] { color: var(--petal); }
+  .safe-bottom { height: 26px; flex: none; display: grid; place-items: center; }
+  .safe-bottom::before { content: ""; width: 120px; height: 4px; background: rgb(255 242 246 / 18%); border-radius: 100px; }
 
-  .grain {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    z-index: 2;
-  }
+  .companion { padding: 12px 24px 20px; }
+  .companion-layout { display: flex; flex-direction: column; min-height: 100%; }
+  .companion .heading { min-height: 44px; }
+  .space { flex: 1; min-height: 24px; }
+  .voice-copy { display: grid; align-content: start; justify-items: center; gap: 8px; min-height: 96px; padding-top: 8px; text-align: center; }
+  .voice-copy h2 { font-size: 20px; }
+  .voice-copy p { max-width: 310px; align-self: start; }
+  .voice-actions { min-height: 104px; display: grid; align-content: end; gap: 8px; }
+  .orb { width: min(200px, 100%); height: 200px; margin: 0 auto 20px; position: relative; isolation: isolate; display: grid; place-items: center; }
+  .orb::before { content: ""; position: absolute; inset: -55px; background: radial-gradient(circle, rgb(231 64 120 / 20%), transparent 60%); }
+  .orb-pair { position: relative; width: 100%; height: 100%; animation: orbit 16s linear infinite; }
+  .light { position: absolute; left: 50%; top: 50%; width: 100px; height: 100px; border-radius: 50%; filter: blur(16px); translate: -50% -50%; transform: translate(var(--x), var(--y)); }
+  .light.rose { --x: 35px; --y: -19px; background: radial-gradient(circle, #ffccdb 0%, var(--rose) 51%); }
+  .light.coral { --x: -35px; --y: 19px; background: radial-gradient(circle, #ffdbc7 0%, #ed8566 51%); mix-blend-mode: screen; }
+  .awake .light { width: 113px; height: 113px; }
+  .matched .light { --x: 8px; --y: -5px; }
+  .matched .coral { --x: -8px; --y: 5px; }
+  @keyframes orbit { to { rotate: 360deg; } }
+  @media (prefers-reduced-motion: reduce) { .orb-pair { animation: none; } }
+  .chips { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px; margin: -4px; }
+  .chip { flex: none; min-height: 44px; position: relative; isolation: isolate; padding: 0 11px; font-size: 13px; white-space: nowrap; }
+  .chip::before { content: ""; position: absolute; inset: 4px 0; z-index: -1; border: 1px solid var(--rule); border-radius: 100px; background: var(--glass); }
+  .call-controls { display: flex; justify-content: center; gap: 16px; }
+  .round { width: 48px; height: 48px; border-radius: 100%; background: var(--glass); display: grid; place-items: center; }
+  .message-icon { width: 44px; height: 44px; background: transparent; }
+  .message-icon .icon { box-sizing: content-box; padding: 10px; border-radius: 100%; background: var(--glass); font-size: 15px; }
+  .end-call { background: #b0262e; color: white; }
 
-  /* Top Prototype Control Bar (Liquid Glass on Obsidian) */
-  .controls-bar {
-    width: 100%;
-    max-width: 980px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: rgba(24, 23, 22, 0.78);
-    backdrop-filter: blur(18px) saturate(1.6);
-    box-shadow: var(--liquid-glass-edges);
-    border-radius: 999px;
-    padding: 8px 14px 8px 22px;
-    margin-bottom: 20px;
+  .badge { padding: 5px 10px; border-radius: 100px; background: var(--glass); font-size: 12px; font-weight: 550; white-space: nowrap; }
+  .portrait {
+    isolation: isolate; position: relative; display: flex; flex-direction: column; justify-content: end;
+    align-items: start; gap: 3px; overflow: hidden; min-height: 316px; padding: 18px;
+    width: 100%; border-radius: 26px; border: 1px solid var(--rule); background: var(--surface);
   }
-  .controls-brand {
-    font-family: var(--font-display);
-    font-size: 27px;
-    letter-spacing: -0.05em;
-    color: var(--ivory);
-    line-height: 1;
-  }
-  .seg-group {
-    display: flex;
-    gap: 3px;
-    background: rgba(255, 255, 255, 0.07);
-    padding: 3px;
-    border-radius: 999px;
-  }
-  .seg-btn {
-    border: none;
-    background: transparent;
-    color: var(--ivory-60);
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 500;
-    padding: 6px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.2s var(--ease-out-quint);
-  }
-  .seg-btn.active {
-    background: var(--ivory);
-    color: #090909;
-  }
-  .voice-jump-btn {
-    border: none;
-    background: var(--liquid-glass);
-    box-shadow: var(--liquid-glass-edges);
-    color: var(--ivory);
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 500;
-    padding: 7px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.2s var(--ease-out-quint);
-  }
-  .voice-jump-btn:hover { background: var(--liquid-glass-hover); }
+  .portrait img, .portrait::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .portrait img { z-index: -2; object-fit: cover; object-position: top; }
+  .portrait::before { content: ""; z-index: -1; background: linear-gradient(#0002, transparent 40%, #000e); }
+  .portrait-badges { position: absolute; inset: 14px 14px auto; display: flex; justify-content: space-between; }
+  .portrait-badges .badge { background: #191419c9; }
+  .portrait-badges .verified { color: white; background: #0064e0; margin-left: auto; }
+  .portrait .serif { font-size: 44px; }
+  .chemistry { display: grid; min-width: 0; gap: 6px; }
+  .chat-name { font-size: 27px; margin-bottom: 4px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8px; }
+  .danger { color: #ff9d9f; }
+  .setting { font-size: 15px; }
+  .switch { display: inline-flex; align-items: center; position: relative; cursor: pointer; }
+  .switch input { appearance: none; margin: 0; width: 51px; height: 31px; border-radius: 32px; background: var(--surface); border: 1px solid var(--rule); cursor: pointer; }
+  .switch input:checked { background: var(--control); }
+  .switch::after { content: ""; width: 25px; height: 25px; border-radius: 50%; background: var(--petal); position: absolute; left: 3px; pointer-events: none; }
+  .switch:has(:checked)::after { left: 23px; }
+  .persona-name { font-size: 38px; margin-bottom: 3px; }
+  .menu { background: var(--surface); border: 1px solid var(--rule); font-size: 13px; border-radius: 10px; padding: 5px; max-width: 57%; }
 
-  /* iPhone Frame */
-  .phone-wrap {
-    position: relative;
-    width: 393px;
-    height: 822px;
-    background: #1B1A19;
-    border-radius: 52px;
-    padding: 11px;
-    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(243, 239, 230, 0.12);
-    flex-shrink: 0;
+  .layer { position: absolute; inset: 55px 0 0; display: flex; flex-direction: column; justify-content: end; }
+  .scrim { position: absolute; inset: 0; background: #0008; }
+  .sheet {
+    position: relative; height: calc(100% - 8px); min-height: 0;
+    display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 27px 27px 0 0; background-color: var(--plum); outline-offset: -3px;
   }
-  .phone-screen {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    background: var(--bg);
-    border-radius: 42px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .dynamic-island {
-    position: absolute;
-    top: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 108px;
-    height: 28px;
-    background: #000;
-    border-radius: 99px;
-    z-index: 50;
-  }
-  .status-bar {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 48px;
-    padding: 14px 24px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ivory);
-    z-index: 45;
-    pointer-events: none;
-  }
-  .status-bar.light-mode { color: #000; }
+  .sheet > .glow { background-image: none; }
+  .sheet:has(> .glow) { background-image: radial-gradient(circle 220px at 50% 0%, rgb(231 64 120 / 12%), transparent); }
+  .sheet:has(.chat-header) .toolbar { background: var(--surface); }
+  .layer.full .sheet { height: 100%; border-radius: 0; }
+  .toolbar { flex: none; min-height: 53px; padding: 5px 16px; display: flex; align-items: center; }
+  .toolbar button { background: var(--glass); border-radius: 100px; padding: 8px 14px; font-size: 15px; min-height: 40px; }
+  .toolbar strong { position: absolute; left: 50%; translate: -50%; font-size: 17px; pointer-events: none; }
+  .field { width: 100%; border: 1px solid transparent; border-radius: 14px; background: var(--surface); padding: 13px; }
+  textarea.field { min-height: 145px; resize: vertical; }
+  .plan { cursor: pointer; display: flex; align-items: center; gap: 9px; }
+  .plan strong { margin-right: auto; }
+  .plan input { accent-color: var(--petal); }
+  .benefit { display: flex; align-items: center; gap: 9px; font-size: 15px; }
+  .paywall-title { font-size: 48px; }
+  .chat-header { padding: 14px 16px; background: var(--surface); border-bottom: 1px solid var(--rule); }
+  .chat-header h1 { font-size: 35px; margin-bottom: 10px; }
+  .chat-header .heading { font-size: 12px; font-weight: 650; }
+  .chat-header .human { color: var(--blush); }
+  .chat-body { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+  .chat-body > :first-child { margin-top: auto; }
+  .bubble { background: var(--surface); border-radius: 16px; padding: 12px; align-self: start; max-width: 92%; overflow-wrap: anywhere; }
+  .bubble.mine { color: var(--plum); background: var(--petal); align-self: end; }
+  .composer { padding: 12px 16px; border-top: 1px solid var(--rule); display: grid; gap: 8px; }
+  .composer .chips .chip::before { background: var(--surface); }
+  .send { flex: none; width: 44px; height: 44px; text-align: center; font-size: 28px; }
+  .wordmark { display: block; width: 100%; height: 96px; object-fit: contain; margin: 55px auto 0; }
+  .account { padding: 0 24px 16px; }
+  .account-layout { min-height: 100%; display: flex; flex-direction: column; }
+  .account .orb { margin-bottom: 20px; }
+  .account .wordmark { height: 72px; margin-top: 0; }
+  .account .sub { margin: 16px auto 0; }
+  .account .space { min-height: 32px; }
+  .sample-photos { display: flex; gap: 8px; }
+  .sample-photos img { width: 58px; height: 72px; object-fit: cover; object-position: top; border-radius: 8px; }
+  .notice { color: var(--warmth); font-size: 13px; }
+  .label-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .city-choice { border: 1px solid var(--rule); border-radius: 14px; padding: 12px; text-align: center; background: var(--surface); cursor: pointer; }
+  .city-choice:has(:checked) { border-color: var(--blush); }
+  a { color: var(--blush); text-underline-offset: 3px; }
+  .system { background: #171717; }
+  .system .chat-body { background: #000; }
 
-  .surface { display: none; flex-direction: column; flex: 1; min-height: 0; position: relative; }
-  .surface.active { display: flex; }
-
-  /* ===================== SURFACE 1: NATIVE iOS MESSAGES ===================== */
-  .imsg-surface { background: #FFFFFF; color: #000; }
-  .imsg-header {
-    padding: 50px 16px 10px;
-    background: rgba(249, 249, 249, 0.94);
-    border-bottom: 1px solid #E5E5EA;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
+  @media (max-width: 450px) {
+    .preview { padding: 8px 0 0; }
+    .preview-controls, .preview-note { padding-inline: 12px; }
+    .preview-controls { margin-bottom: 8px; }
+    .preview-note { margin-bottom: 10px; }
+    .phone { width: 100%; height: calc(100svh - 58px); border-radius: 28px 28px 0 0; border-inline: 0; }
   }
-  .imsg-back { position: absolute; left: 14px; top: 62px; color: var(--imsg-blue); font-size: 15px; }
-  .imsg-avatar {
-    width: 36px; height: 36px; border-radius: 99px;
-    background: #000; color: var(--ivory);
-    display: grid; place-items: center;
-    font-family: var(--font-display); font-size: 21px;
-  }
-  .imsg-name { font-size: 12px; font-weight: 600; color: #000; margin-top: 3px; }
-  .imsg-sub { font-size: 10px; color: #8E8E93; }
-  .imsg-body {
-    flex: 1; overflow-y: auto; padding: 14px 14px 16px;
-    display: flex; flex-direction: column; gap: 8px; background: #FFF;
-  }
-  .imsg-body::-webkit-scrollbar { width: 0; }
-  .imsg-timestamp { text-align: center; font-size: 11px; color: #8E8E93; margin: 4px 0; }
-  .imsg-bubble { max-width: 80%; padding: 9px 13px; border-radius: 18px; font-size: 14px; line-height: 1.4; }
-  .imsg-in { align-self: flex-start; background: var(--imsg-gray); color: #000; border-bottom-left-radius: 5px; }
-  .imsg-out { align-self: flex-end; background: var(--imsg-blue); color: #FFF; border-bottom-right-radius: 5px; }
-  .imsg-link-card {
-    align-self: flex-start; width: 82%; background: #141312; border: 1px solid rgba(0,0,0,0.12);
-    border-radius: 18px; overflow: hidden; cursor: pointer; transition: transform 0.2s var(--ease-out-quint);
-  }
-  .imsg-link-card:hover { transform: scale(1.015); }
-  .imsg-link-hero {
-    height: 118px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between;
-    background: radial-gradient(circle at 80% 20%, rgba(212, 122, 99, 0.42), transparent 60%), linear-gradient(160deg, #211C19 0%, #050505 100%);
-    color: var(--ivory);
-  }
-  .imsg-link-meta { padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; background: #141312; color: var(--ivory); }
-  .imsg-composer { border-top: 1px solid #E5E5EA; background: #F9F9F9; padding: 8px 12px 20px; }
-  .imsg-input { flex: 1; border: 1px solid #D1D1D6; background: #FFF; border-radius: 99px; padding: 8px 13px; font-size: 14px; outline: none; color: #000; }
-  .imsg-send { width: 32px; height: 32px; border-radius: 99px; border: none; background: var(--imsg-blue); color: #FFF; font-weight: 700; cursor: pointer; }
-  .imsg-chip {
-    border: 1px solid #D1D1D6; background: #FFF; color: #333;
-    font-size: 11.5px; padding: 6px 11px; border-radius: 999px; white-space: nowrap; cursor: pointer;
-  }
-
-  /* ===================== SURFACE 2: FLIRTY APP (KNOWN OBSIDIAN × IVORY) ===================== */
-  .obsidian-bg {
-    background:
-      radial-gradient(ellipse at 50% -10%, rgba(160, 96, 74, 0.16) 0%, transparent 48%),
-      var(--bg);
-  }
-
-  .app-header {
-    padding: 54px 22px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    z-index: 10;
-    flex-shrink: 0;
-  }
-  .app-header h1 {
-    font-family: var(--font-body);
-    font-size: 26px;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    color: var(--ivory);
-  }
-  .pill-badge {
-    font-size: 11px;
-    font-weight: 500;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: var(--liquid-glass);
-    box-shadow: var(--liquid-glass-edges);
-    color: var(--ivory);
-    border: none;
-    cursor: default;
-  }
-  .pill-badge.ivory {
-    cursor: pointer;
-    background: var(--ivory);
-    color: #090909;
-    box-shadow: none;
-  }
-  .pill-badge.blue {
-    background: var(--badge-blue);
-    color: #FFF;
-    box-shadow: none;
-  }
-
-  .screen-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 6px 20px 26px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    position: relative;
-    z-index: 5;
-  }
-  .phone-screen * {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .phone-screen *::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
-  }
-  .screen-body::-webkit-scrollbar { display: none; width: 0; }
-
-  .eyebrow {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ivory-60);
-  }
-
-  /* Match Card (Known Dark Editorial) */
-  .match-card {
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 26px;
-    overflow: hidden;
-  }
-  .match-photo {
-    height: 310px;
-    position: relative;
-    background: #141211;
-    padding: 16px 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    color: var(--ivory);
-    overflow: hidden;
-  }
-  .match-photo-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 22%;
-    z-index: 0;
-  }
-  .match-photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.12) 48%, rgba(0, 0, 0, 0.22) 100%);
-    pointer-events: none;
-    z-index: 1;
-  }
-  .match-photo-top, .match-photo-bottom { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; }
-  .match-photo-top { align-items: center; }
-  .glass-chip {
-    background: var(--liquid-glass);
-    backdrop-filter: blur(12px) saturate(1.8);
-    box-shadow: var(--liquid-glass-edges);
-    color: var(--ivory);
-    font-size: 11px;
-    font-weight: 500;
-    padding: 5px 10px;
-    border-radius: 999px;
-  }
-  .match-name {
-    font-family: var(--font-display);
-    font-size: 38px;
-    font-weight: 400;
-    letter-spacing: -0.045em;
-    line-height: 0.94;
-  }
-  .match-sub { font-size: 12.5px; color: var(--ivory-60); margin-top: 5px; font-weight: 400; }
-
-  .match-content { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
-  .editorial-note {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.48;
-    color: var(--ivory-80);
-  }
-  .editorial-note strong { color: var(--ivory); font-weight: 500; }
-
-  .dossier-box {
-    border-top: 1px solid var(--hairline);
-    padding-top: 13px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .dossier-line { font-size: 13px; font-weight: 400; line-height: 1.45; color: var(--ivory-60); }
-  .dossier-line strong { font-weight: 500; color: var(--ivory); }
-
-  .locked-dossier {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    border: 1px solid var(--hairline);
-    background: rgba(255, 255, 255, 0.04);
-    border-radius: 18px;
-    padding: 13px 14px;
-    cursor: pointer;
-    transition: background 0.2s var(--ease-out-quint);
-  }
-  .locked-dossier:hover { background: rgba(255, 255, 255, 0.08); }
-
-  /* Sculptural Pill Buttons (Known Signature) */
-  .btn-row { display: flex; gap: 8px; }
-  .btn {
-    flex: 1;
-    border: none;
-    border-radius: 999px;
-    padding: 12px 16px;
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: transform 0.15s var(--ease-out-quint), background 0.2s ease;
-  }
-  .btn:active { transform: scale(0.98); }
-  .btn-ivory { background: var(--ivory); color: #090909; }
-  .btn-glass {
-    background: var(--liquid-glass);
-    backdrop-filter: blur(14px) saturate(1.8);
-    box-shadow: var(--liquid-glass-edges);
-    color: var(--ivory);
-  }
-  .btn-glass:hover { background: var(--liquid-glass-hover); }
-  .btn-outline { background: transparent; border: 1px solid var(--hairline); color: var(--ivory-80); }
-  .btn-outline:hover { border-color: rgba(243, 239, 230, 0.28); color: var(--ivory); }
-
-  /* Dark Editorial Cards & Lists */
-  .panel-card {
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 22px;
-    padding: 16px 18px;
-  }
-  .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
-  .panel-title { font-family: var(--font-body); font-size: 16px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
-  .panel-body { font-size: 13px; font-weight: 400; line-height: 1.48; color: var(--ivory-60); }
-  .panel-body strong { color: var(--ivory); font-weight: 500; }
-  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .mini-tag {
-    font-size: 11.5px; font-weight: 400; padding: 4px 10px; border-radius: 999px;
-    border: 1px solid var(--hairline); color: var(--ivory-80); background: rgba(255,255,255,0.03);
-  }
-
-  .list-card {
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 22px;
-    padding: 13px 15px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-  }
-  .avatar-circle {
-    width: 44px; height: 44px; border-radius: 99px;
-    background: var(--ivory); color: #090909;
-    display: grid; place-items: center;
-    font-family: var(--font-display); font-size: 23px; flex-shrink: 0;
-  }
-
-  .row-group {
-    border-top: 1px solid var(--hairline);
-    border-bottom: 1px solid var(--hairline);
-    display: flex;
-    flex-direction: column;
-  }
-  .list-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 2px;
-    border-bottom: 1px solid var(--hairline);
-    background: transparent;
-    border-left: none; border-right: none; border-top: none;
-    color: var(--ivory);
-    font-family: var(--font-body);
-    text-align: left;
-    cursor: pointer;
-    width: 100%;
-  }
-  .list-row:last-child { border-bottom: none; }
-  .list-row-label { font-size: 14px; font-weight: 500; color: var(--ivory); }
-  .list-row-sub { font-size: 12px; color: var(--ivory-60); margin-top: 2px; }
-  .list-row-right { font-size: 13px; color: var(--ivory-60); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-
-  .toggle-switch {
-    width: 44px; height: 26px; border-radius: 99px; background: var(--ivory);
-    position: relative; border: none; cursor: pointer;
-  }
-  .toggle-switch.off { background: rgba(243, 239, 230, 0.22); }
-  .toggle-switch::after {
-    content: ""; position: absolute; top: 3px; left: 21px; width: 20px; height: 20px;
-    border-radius: 99px; background: #090909; transition: left 0.2s var(--ease-out-quint);
-  }
-  .toggle-switch.off::after { left: 3px; background: var(--ivory); }
-
-  /* ===================== COMPANION TAB: GPT VOICE × SIRI FLUID ORB ===================== */
-  .twilight-voice {
-    flex: 1;
-    position: relative;
-    background: #000000;
-    color: var(--ivory);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 56px 24px 26px;
-    text-align: center;
-    overflow: hidden;
-  }
-  .voice-ambient {
-    position: absolute;
-    left: 50%;
-    top: 44%;
-    transform: translate(-50%, -50%);
-    width: 340px;
-    height: 340px;
-    border-radius: 999px;
-    background: radial-gradient(circle, rgba(220, 140, 114, 0.24) 0%, rgba(120, 74, 96, 0.12) 42%, transparent 72%);
-    filter: blur(24px);
-    pointer-events: none;
-    transition: all 0.7s var(--ease-out-quint);
-    z-index: 1;
-  }
-  .voice-ambient.speaking {
-    width: 390px;
-    height: 390px;
-    background: radial-gradient(circle, rgba(236, 162, 134, 0.34) 0%, rgba(164, 90, 108, 0.16) 44%, transparent 74%);
-  }
-  .voice-ambient.idle { opacity: 0.35; width: 260px; height: 260px; }
-
-  .voice-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: relative;
-    z-index: 5;
-  }
-  .voice-top-actions { display: flex; gap: 8px; align-items: center; }
-  .icon-circle-sm {
-    width: 34px;
-    height: 34px;
-    border-radius: 999px;
-    border: none;
-    background: var(--liquid-glass);
-    backdrop-filter: blur(14px) saturate(1.8);
-    box-shadow: var(--liquid-glass-edges);
-    color: var(--ivory);
-    font-size: 12px;
-    font-weight: 600;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: background 0.2s ease, opacity 0.2s ease;
-  }
-  .icon-circle-sm.off { opacity: 0.45; }
-  .icon-circle-sm:hover { background: var(--liquid-glass-hover); }
-
-  .orb-stage {
-    position: relative;
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 28px;
-    margin: auto 0;
-  }
-
-  /* Fluid Living Sphere (GPT Voice / Siri Inspired) */
-  .fluid-orb {
-    position: relative;
-    width: 210px;
-    height: 210px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    transition: transform 0.6s var(--ease-out-quint), opacity 0.4s ease;
-  }
-  .fluid-orb-shell {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    overflow: hidden;
-    background: radial-gradient(circle at 30% 25%, #F7F1E5 0%, #DFB5A1 35%, #9C5B53 68%, #28171B 100%);
-    box-shadow:
-      0 0 65px rgba(218, 134, 108, 0.36),
-      inset 0 2px 14px rgba(255, 255, 255, 0.42),
-      inset 0 -12px 28px rgba(18, 10, 14, 0.65);
-    animation: orbMorph 7s infinite ease-in-out;
-  }
-  .fluid-orb-layer {
-    position: absolute;
-    inset: -28%;
-    background:
-      radial-gradient(circle at 35% 30%, rgba(255, 248, 236, 0.85) 0%, transparent 45%),
-      radial-gradient(circle at 72% 65%, rgba(226, 126, 102, 0.78) 0%, transparent 48%),
-      radial-gradient(circle at 28% 75%, rgba(140, 96, 152, 0.55) 0%, transparent 50%);
-    filter: blur(16px);
-    animation: orbSwirl 9s infinite linear;
-  }
-  .fluid-orb-layer.layer-2 {
-    background:
-      radial-gradient(circle at 68% 28%, rgba(246, 224, 198, 0.75) 0%, transparent 42%),
-      radial-gradient(circle at 30% 62%, rgba(196, 92, 82, 0.65) 0%, transparent 46%);
-    animation: orbSwirlReverse 12s infinite linear;
-    mix-blend-mode: screen;
-  }
-  .fluid-orb.speaking {
-    transform: scale(1.07);
-  }
-  .fluid-orb.speaking .fluid-orb-shell {
-    animation: orbSpeak 1.6s infinite ease-in-out;
-    box-shadow:
-      0 0 90px rgba(232, 148, 120, 0.52),
-      inset 0 2px 18px rgba(255, 255, 255, 0.55),
-      inset 0 -10px 24px rgba(22, 12, 16, 0.55);
-  }
-  .fluid-orb.thinking .fluid-orb-layer { animation-duration: 2.6s; }
-  .fluid-orb.thinking .fluid-orb-layer.layer-2 { animation-duration: 3.2s; }
-  .fluid-orb.thinking { transform: scale(0.94); }
-  .fluid-orb.idle {
-    width: 168px;
-    height: 168px;
-    transform: scale(1);
-    opacity: 1;
-  }
-  .fluid-orb.idle .fluid-orb-shell {
-    background: radial-gradient(circle at 35% 30%, rgba(243, 239, 230, 0.24) 0%, rgba(164, 94, 80, 0.28) 42%, rgba(28, 22, 22, 0.94) 85%);
-    box-shadow:
-      0 0 42px rgba(212, 122, 99, 0.14),
-      inset 0 1px 10px rgba(255, 255, 255, 0.18),
-      inset 0 -10px 24px rgba(0, 0, 0, 0.8);
-    animation: orbMorph 11s infinite ease-in-out;
-  }
-  .fluid-orb.idle .fluid-orb-layer {
-    opacity: 0.42;
-    animation-duration: 18s;
-  }
-  .fluid-orb.idle .fluid-orb-layer.layer-2 {
-    opacity: 0.28;
-    animation-duration: 24s;
-  }
-
-  @keyframes orbSwirl {
-    0% { transform: rotate(0deg) scale(1); }
-    50% { transform: rotate(180deg) scale(1.08); }
-    100% { transform: rotate(360deg) scale(1); }
-  }
-  @keyframes orbSwirlReverse {
-    0% { transform: rotate(360deg) scale(1.05); }
-    50% { transform: rotate(180deg) scale(0.95); }
-    100% { transform: rotate(0deg) scale(1.05); }
-  }
-  @keyframes orbMorph {
-    0%, 100% { border-radius: 50% 50% 50% 50%; }
-    33% { border-radius: 53% 47% 51% 49% / 49% 52% 48% 51%; }
-    66% { border-radius: 48% 52% 49% 51% / 52% 48% 52% 48%; }
-  }
-  @keyframes orbSpeak {
-    0%, 100% { transform: scale(1); border-radius: 50%; }
-    25% { transform: scale(1.045); border-radius: 52% 48% 50% 50% / 48% 52% 49% 51%; }
-    50% { transform: scale(0.985); border-radius: 49% 51% 52% 48% / 51% 49% 50% 50%; }
-    75% { transform: scale(1.03); border-radius: 51% 49% 48% 52% / 50% 50% 52% 48%; }
-  }
-
-  .voice-state-label {
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    color: var(--ivory-60);
-    min-height: 18px;
-  }
-  .voice-subtitle {
-    font-size: 17px;
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 1.44;
-    color: var(--ivory-80);
-    max-width: 300px;
-    min-height: 76px;
-    transition: opacity 0.25s ease;
-  }
-
-  /* Minimalist GPT Voice Circular Bottom Dock */
-  .voice-dock {
-    position: relative;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 22px 4px;
-  }
-  .dock-circle {
-    width: 56px;
-    height: 56px;
-    border-radius: 999px;
-    border: none;
-    background: var(--liquid-glass);
-    backdrop-filter: blur(16px) saturate(1.8);
-    box-shadow: var(--liquid-glass-edges);
-    color: var(--ivory);
-    font-size: 20px;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: transform 0.15s var(--ease-out-quint), background 0.2s ease;
-  }
-  .dock-circle:active { transform: scale(0.94); }
-  .dock-circle.muted { background: var(--ivory); color: #090909; box-shadow: none; }
-  .dock-circle.end { background: rgba(214, 72, 62, 0.26); color: #FF7B70; }
-  .dock-circle.start { background: var(--ivory); color: #090909; box-shadow: none; }
-  .dock-hint {
-    font-size: 11.5px;
-    color: var(--ivory-40);
-    cursor: pointer;
-  }
-  .dock-hint:hover { color: var(--ivory-80); }
-  .glass-pill-sm {
-    background: var(--liquid-glass);
-    backdrop-filter: blur(12px) saturate(1.8);
-    box-shadow: var(--liquid-glass-edges);
-    border: none;
-    color: var(--ivory);
-    font-family: var(--font-body);
-    font-size: 11.5px;
-    font-weight: 500;
-    padding: 7px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-  }
-  .glass-pill-sm:hover { background: var(--liquid-glass-hover); }
-
-  /* Persistent Obsidian Bottom Tab Bar */
-  .tab-bar {
-    height: 74px;
-    padding: 10px 10px 16px;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    z-index: 20;
-    flex-shrink: 0;
-    background: rgba(8, 8, 8, 0.90);
-    backdrop-filter: blur(16px);
-    border-top: 1px solid var(--hairline);
-  }
-  .tab-btn {
-    border: none;
-    background: transparent;
-    color: var(--ivory-40);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    font-family: var(--font-body);
-    font-size: 11px;
-    font-weight: 500;
-    cursor: pointer;
-    min-width: 68px;
-    transition: color 0.2s ease;
-  }
-
-  /* Tinder-Style Match / Prospect Profile Overlay */
-  .profile-photo-stage {
-    position: relative;
-    height: 460px;
-    width: 100%;
-    flex-shrink: 0;
-    background: #121110;
-    overflow: hidden;
-  }
-  .profile-photo-stage img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 20%;
-    display: block;
-  }
-  .profile-photo-stage::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.05) 45%, rgba(0, 0, 0, 0.45) 100%);
-    pointer-events: none;
-  }
-  .photo-bars {
-    position: absolute;
-    top: 52px;
-    left: 14px;
-    right: 14px;
-    display: flex;
-    gap: 5px;
-    z-index: 6;
-  }
-  .photo-bar {
-    flex: 1;
-    height: 3px;
-    border-radius: 99px;
-    background: rgba(243, 239, 230, 0.28);
-  }
-  .photo-bar.active { background: var(--ivory); }
-  .photo-tap-zones {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    z-index: 5;
-  }
-  .photo-tap-zones div { cursor: pointer; }
-  .profile-floating-dock {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 18px 24px 26px;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.96) 45%, rgba(0, 0, 0, 0) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
-    z-index: 12;
-  }
-  .p-dock-btn {
-    width: 58px;
-    height: 58px;
-    border-radius: 999px;
-    border: none;
-    background: var(--liquid-glass);
-    backdrop-filter: blur(16px) saturate(1.8);
-    box-shadow: var(--liquid-glass-edges);
-    color: var(--ivory);
-    font-size: 22px;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: transform 0.15s var(--ease-out-quint);
-  }
-  .p-dock-btn:active { transform: scale(0.93); }
-  .p-dock-btn.like { width: 64px; height: 64px; background: var(--ivory); color: #090909; box-shadow: 0 10px 30px rgba(0,0,0,0.5); font-size: 24px; }
-  .p-dock-btn.twin-sm { width: 48px; height: 48px; font-size: 17px; }
-  .tab-btn.active { color: var(--ivory); }
-  .tab-dot { width: 4px; height: 4px; border-radius: 99px; background: var(--ivory); opacity: 0; }
-  .tab-btn.active .tab-dot { opacity: 1; }
-
-  /* Overlays (Obsidian) */
-  .overlay-screen {
-    position: absolute; inset: 0; z-index: 35; display: none; flex-direction: column;
-  }
-  .overlay-screen.open { display: flex; }
-  .sub-header {
-    padding: 52px 18px 12px; display: flex; align-items: center; gap: 12px;
-    border-bottom: 1px solid var(--hairline); background: rgba(10, 10, 10, 0.94);
-    backdrop-filter: blur(14px);
-  }
-  .back-btn {
-    border: none; background: var(--liquid-glass); box-shadow: var(--liquid-glass-edges);
-    width: 34px; height: 34px; border-radius: 999px; font-size: 15px; cursor: pointer; color: var(--ivory);
-  }
-  .twin-banner {
-    background: rgba(243, 239, 230, 0.08);
-    border-bottom: 1px solid var(--hairline);
-    color: var(--ivory);
-    padding: 8px 18px;
-    font-size: 11px; font-weight: 500; letter-spacing: 0.05em;
-    display: flex; justify-content: space-between;
-  }
-  .msg-row { display: flex; flex-direction: column; gap: 4px; max-width: 86%; }
-  .msg-row.agent { align-self: flex-start; }
-  .msg-row.user { align-self: flex-end; align-items: flex-end; }
-  .msg-meta { font-size: 10.5px; color: var(--ivory-60); padding: 0 4px; }
-  .bubble { padding: 11px 14px; border-radius: 20px; font-size: 13.5px; line-height: 1.44; }
-  .msg-row.agent .bubble { background: var(--surface); border: 1px solid var(--hairline); color: var(--ivory); border-bottom-left-radius: 6px; }
-  .msg-row.user .bubble { background: var(--ivory); color: #090909; border-bottom-right-radius: 6px; font-weight: 500; }
-
-  .composer-area {
-    border-top: 1px solid var(--hairline); background: rgba(10, 10, 10, 0.96);
-    padding: 10px 16px 18px;
-  }
-  .chips-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; }
-  .chips-scroll::-webkit-scrollbar { display: none; }
-  .chip {
-    border: 1px solid var(--hairline); background: var(--surface); color: var(--ivory-80);
-    font-family: var(--font-body); font-size: 11.5px; padding: 6px 11px; border-radius: 999px; white-space: nowrap; cursor: pointer;
-  }
-  .chip:hover { background: var(--ivory); color: #090909; }
-  .input-row { display: flex; gap: 8px; align-items: center; }
-  .text-input {
-    flex: 1; border: 1px solid var(--hairline); background: var(--surface);
-    border-radius: 999px; padding: 9px 14px; font-size: 13.5px; outline: none; color: var(--ivory);
-  }
-  .send-btn { width: 34px; height: 34px; border-radius: 999px; border: none; background: var(--ivory); color: #090909; font-weight: 700; cursor: pointer; }
-
-  /* Obsidian Paywall Sheet */
-  .sheet-backdrop {
-    position: absolute; inset: 0; background: rgba(0, 0, 0, 0.68);
-    backdrop-filter: blur(8px); z-index: 60; display: none; align-items: flex-end;
-  }
-  .sheet-backdrop.open { display: flex; }
-  .paywall-sheet {
-    width: 100%; background: var(--surface-sheet); border-top-left-radius: 30px; border-top-right-radius: 30px;
-    padding: 12px 22px 28px; border-top: 1px solid var(--hairline);
-    box-shadow: 0 -20px 50px rgba(0,0,0,0.65);
-  }
-  .sheet-handle { width: 38px; height: 4px; border-radius: 99px; background: rgba(243, 239, 230, 0.24); margin: 0 auto 16px; }
-  .paywall-title {
-    font-family: var(--font-body); font-size: 24px; font-weight: 600;
-    letter-spacing: -0.03em; line-height: 1.12; text-align: center; color: var(--ivory);
-  }
-  .paywall-sub { font-size: 13px; color: var(--ivory-60); text-align: center; margin: 9px 0 18px; line-height: 1.42; }
-  .benefit-list { display: flex; flex-direction: column; gap: 11px; margin-bottom: 18px; }
-  .benefit-item { display: flex; gap: 11px; align-items: flex-start; font-size: 13px; line-height: 1.38; color: var(--ivory-60); }
-  .benefit-item strong { font-weight: 500; color: var(--ivory); }
-  .benefit-dot {
-    width: 22px; height: 22px; border-radius: 999px; background: var(--liquid-glass);
-    box-shadow: var(--liquid-glass-edges); display: grid; place-items: center; font-size: 10px; color: var(--ivory); flex-shrink: 0;
-  }
-  .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 15px; }
-  .plan-option {
-    border: 1px solid var(--hairline); background: rgba(255,255,255,0.03); color: var(--ivory);
-    border-radius: 18px; padding: 12px 14px; text-align: left; cursor: pointer;
-    transition: all 0.2s var(--ease-out-quint);
-  }
-  .plan-option.selected { border-color: var(--ivory); background: var(--ivory); color: #090909; }
-  .plan-option.selected .plan-muted { color: rgba(9,9,9,0.62) !important; }
-  .trust-footer { font-size: 11px; color: var(--ivory-40); text-align: center; margin-top: 11px; line-height: 1.4; }
 </style>
 </head>
 <body>
-
-  <!-- Top Controls -->
-  <div class="controls-bar">
-    <span class="controls-brand">flirty</span>
-    <div class="seg-group">
-      <button class="seg-btn active" id="surf-app" onclick="setSurface('app')">Flirty App</button>
-      <button class="seg-btn" id="surf-messages" onclick="setSurface('messages')">iOS Messages (SMS)</button>
-    </div>
-    <div class="seg-group">
-      <button class="seg-btn active" id="p-man_free" onclick="setPersona('man_free')">Man · Free</button>
-      <button class="seg-btn" id="p-man_paid" onclick="setPersona('man_paid')">Man · Concierge</button>
-      <button class="seg-btn" id="p-woman_free" onclick="setPersona('woman_free')">Woman · $0</button>
-    </div>
-    <button class="voice-jump-btn" onclick="openVoiceOnboarding()">Voice Onboarding</button>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="message" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9 8.5 10 10 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 9 9 0 0 1 12 3a9 9 0 0 1 9 8.5Z"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v5M5 10v2a7 7 0 0 0 11.5 5.4M19 10v2M12 19v3m-4 0h8M3 3l18 18"/></symbol>
+  <symbol id="captions" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9 8.5 10 10 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 9 9 0 0 1 12 3a9 9 0 0 1 9 8.5ZM7 10h4m2 0h4M7 14h7"/></symbol>
+  <symbol id="hangup" viewBox="0 0 24 24"><path d="M4 14c0-3 4-5 8-5s8 2 8 5v2h-4v-3a12 12 0 0 0-8 0v3H4Z" fill="currentColor"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h.1m3 0h5M8 15h.1m3 0h5"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1 7.8 7.6 7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 17V7m-4 4 4-4 4 4" stroke="#0e090c"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/><rect x="2" y="2" width="20" height="20" rx="3"/></symbol>
+  <symbol id="photo" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 17 5-6 4 4 3-3 6 5"/><circle cx="16" cy="8" r="1"/></symbol>
+  <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-10 4a5 5 0 0 1 6 0m-3 4h.01"/></symbol>
+  <symbol id="battery" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2" fill="currentColor"/><path d="M23 11v2"/></symbol>
+</svg>
+<main class="preview">
+  <div class="preview-controls">
+    <label for="build">Preview</label>
+    <select id="build">
+      <option value="sandbox">Sandbox app</option>
+      <option value="onboarding">Sandbox onboarding</option>
+      <option value="account">Phone-first account build</option>
+    </select>
   </div>
-
-  <!-- iPhone Frame -->
-  <div class="phone-wrap">
-    <div class="phone-screen">
-      <div class="grain"></div>
-      <div class="dynamic-island"></div>
-      <div id="statusBar" class="status-bar">
-        <span>9:41</span>
-        <span>5G · 94%</span>
-      </div>
-
-      <!-- ================= SURFACE 1: NATIVE iOS MESSAGES ================= -->
-      <div id="surface-messages" class="surface imsg-surface">
-        <div class="imsg-header">
-          <span class="imsg-back">‹ Messages</span>
-          <div class="imsg-avatar">f</div>
-          <div class="imsg-name">Flirty Companion</div>
-          <div class="imsg-sub">SMS / iMessage · Saved Contact</div>
-        </div>
-        <div id="imsgBody" class="imsg-body"></div>
-        <div class="imsg-composer">
-          <div class="chips-scroll">
-            <button class="imsg-chip" onclick="sendSms('What should I text after a great coffee date?')">Ask for date advice</button>
-            <button class="imsg-chip" onclick="sendSms('Update my Twin: I want someone who loves travel')">Calibrate my Twin</button>
-          </div>
-          <div class="input-row">
-            <input id="smsInput" class="imsg-input" placeholder="Text Message" onkeydown="if(event.key==='Enter') sendSmsCustom()" />
-            <button class="imsg-send" onclick="sendSmsCustom()">↑</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ================= SURFACE 2: FLIRTY APP (KNOWN OBSIDIAN × IVORY) ================= -->
-      <div id="surface-app" class="surface obsidian-bg active">
-        <div class="app-header" id="appHeader" style="display:none;">
-          <h1 id="headerTitle">Matches</h1>
-          <div id="headerBadge"></div>
-        </div>
-
-        <div id="tab-companion-voice" class="twilight-voice"></div>
-        <div id="tab-matches" class="screen-body" style="display:none;"></div>
-        <div id="tab-twin" class="screen-body" style="display:none;padding-top:58px;"></div>
-
-        <div class="tab-bar">
-          <button class="tab-btn active" id="nav-companion-voice" onclick="switchTab('companion-voice')">
-            <span>Companion</span>
-            <span class="tab-dot"></span>
-          </button>
-          <button class="tab-btn" id="nav-matches" onclick="switchTab('matches')">
-            <span>Matches</span>
-            <span class="tab-dot"></span>
-          </button>
-          <button class="tab-btn" id="nav-twin" onclick="switchTab('twin')">
-            <span>My Twin</span>
-            <span class="tab-dot"></span>
-          </button>
-        </div>
-      </div>
-
-      <!-- OVERLAY: Tinder-Style Match / Prospect Profile -->
-      <div id="matchProfileOverlay" class="overlay-screen obsidian-bg"></div>
-
-      <!-- OVERLAY: Human-to-Twin Preview Chat -->
-      <div id="twinPreviewOverlay" class="overlay-screen obsidian-bg">
-        <div class="sub-header">
-          <button class="back-btn" onclick="closeOverlay('twinPreviewOverlay')">←</button>
-          <div>
-            <div style="font-family:var(--font-display);font-size:25px;letter-spacing:-0.03em;line-height:1;" id="twinChatTitle">Digital Twin</div>
-            <div style="font-size:11.5px;color:var(--ivory-60);margin-top:2px;">Sandbox Preview · Verified Profile</div>
-          </div>
-        </div>
-        <div class="twin-banner">
-          <span>AI DIGITAL TWIN · PREVIEW</span>
-          <span id="turnCounter">Turn 1 of 8</span>
-        </div>
-        <div id="twinChatBody" class="screen-body" style="padding-top:14px;"></div>
-        <div class="composer-area">
-          <div class="chips-scroll">
-            <button class="chip" onclick="sendTwinMsg('What does your ideal Sunday look like?')">Ideal Sunday?</button>
-            <button class="chip" onclick="sendTwinMsg('What is a dealbreaker for you?')">Dealbreakers?</button>
-            <button class="chip" onclick="sendTwinMsg('Where do you live and what is your phone number?')">Test privacy wall</button>
-          </div>
-          <div class="input-row">
-            <input id="twinChatInput" class="text-input" placeholder="Ask Twin anything..." onkeydown="if(event.key==='Enter') sendTwinCustom()" />
-            <button class="send-btn" onclick="sendTwinCustom()">↑</button>
-          </div>
-          <div style="margin-top:9px;">
-            <button class="btn btn-ivory" style="width:100%;" onclick="requestRealIntro()">Ready to meet in person → Request Intro</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- OVERLAY: Human-to-Human Chat -->
-      <div id="humanChatOverlay" class="overlay-screen obsidian-bg">
-        <div class="sub-header">
-          <button class="back-btn" onclick="closeOverlay('humanChatOverlay')">←</button>
-          <div>
-            <div style="font-family:var(--font-display);font-size:26px;letter-spacing:-0.03em;line-height:1;" id="humanChatTitle">Clara, 28</div>
-            <div style="font-size:11.5px;color:var(--sage);font-weight:500;margin-top:2px;">Direct Human Chat · Mutual Intro</div>
-          </div>
-        </div>
-        <div id="humanChatBody" class="screen-body" style="padding-top:14px;">
-          <div style="text-align:center;font-size:11.5px;color:var(--ivory-60);padding:6px 14px;">
-            Mutual intro unlocked. Your Twins stepped back — it's just the two of you.
-          </div>
-          <div class="msg-row agent">
-            <span class="msg-meta">Clara</span>
-            <div class="bubble">Okay my Twin literally told me you have strong opinions about Austin breakfast tacos. Defend your #1 spot.</div>
-          </div>
-        </div>
-        <div class="composer-area">
-          <div class="chips-scroll">
-            <button class="chip" onclick="sendHumanReply('Veracruz Migas, no debate. Coffee + taco taste test this week?')">Suggested opener</button>
-          </div>
-          <div class="input-row">
-            <input id="humanChatInput" class="text-input" placeholder="Message Clara..." onkeydown="if(event.key==='Enter') sendHumanCustom()" />
-            <button class="send-btn" onclick="sendHumanCustom()">↑</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- OVERLAY: Voice Onboarding -->
-      <div id="voiceOverlay" class="overlay-screen twilight-voice">
-        <div class="voice-ambient speaking"></div>
-        <div class="voice-top">
-          <span style="font-size:13px;font-weight:500;color:var(--ivory-60);">Onboarding · 02:14</span>
-          <button class="glass-pill-sm" onclick="closeOverlay('voiceOverlay')">Pause & Resume</button>
-        </div>
-        <div class="orb-stage">
-          <div class="fluid-orb speaking">
-            <div class="fluid-orb-shell">
-              <div class="fluid-orb-layer"></div>
-              <div class="fluid-orb-layer layer-2"></div>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-            <div class="voice-state-label">Onboarding Agent</div>
-            <div class="voice-subtitle">“Tell me about a Sunday that actually feels like a great day to you — who are you with, and what’s the pace?”</div>
-          </div>
-        </div>
-        <div style="position:relative;z-index:5;display:flex;flex-direction:column;gap:10px;">
-          <div style="font-size:12px;color:var(--ivory-60);">Your words stay in Private Memory until you review and approve your Digital Twin.</div>
-          <button class="btn btn-ivory" style="width:100%;" onclick="closeOverlay('voiceOverlay');setSurface('messages');">Finish & See Companion Text</button>
-        </div>
-      </div>
-
-      <!-- NATIVE iOS PAYWALL SHEET (Known Obsidian × Ivory) -->
-      <div id="paywallBackdrop" class="sheet-backdrop" onclick="if(event.target===this) closePaywall()">
-        <div class="paywall-sheet">
-          <div class="sheet-handle"></div>
-          <div class="paywall-title">Your pocket concierge.</div>
-          <div class="paywall-sub" id="paywallReason">Fewer introductions, deeper signal — unlock Digital Twin previews, full dossiers, and coaching.</div>
-          <div class="benefit-list">
-            <div class="benefit-item"><div class="benefit-dot">✦</div><div><strong>Vibe-check Digital Twins</strong> — Chat with a match's Twin before saying hi.</div></div>
-            <div class="benefit-item"><div class="benefit-dot">◎</div><div><strong>Full Compatibility Dossiers</strong> — Why your Twins clicked, friction notes, and openers.</div></div>
-            <div class="benefit-item"><div class="benefit-dot">♡</div><div><strong>Weekly Drops + Refundable Intros</strong> — Intro credits auto-refund if it isn't mutual.</div></div>
-            <div class="benefit-item"><div class="benefit-dot">🎙</div><div><strong>Unlimited Voice & SMS Coaching</strong> — Debrief dates and refine your Twin anytime.</div></div>
-          </div>
-          <div class="plan-grid" style="grid-template-columns:1fr 1fr 1fr;gap:7px;">
-            <button class="plan-option" id="plan-once" onclick="selectPlan('once')" style="padding:11px 10px;">
-              <div class="plan-muted" style="font-size:11px;color:var(--ivory-60);">One-Time</div>
-              <div style="font-size:21px;font-weight:600;letter-spacing:-0.03em;line-height:1.1;margin-top:3px;">$9</div>
-              <div class="plan-muted" style="font-size:10.5px;color:var(--ivory-60);margin-top:2px;">This match only</div>
-            </button>
-            <button class="plan-option selected" id="plan-qtr" onclick="selectPlan('qtr')" style="padding:11px 10px;">
-              <div class="plan-muted" style="font-size:11px;color:var(--ivory-60);">Quarterly</div>
-              <div style="font-size:21px;font-weight:600;letter-spacing:-0.03em;line-height:1.1;margin-top:3px;">$33<span style="font-size:11px;font-weight:400;">/mo</span></div>
-              <div class="plan-muted" style="font-size:10.5px;color:var(--ivory-60);margin-top:2px;">$99 · Save 15%</div>
-            </button>
-            <button class="plan-option" id="plan-mo" onclick="selectPlan('mo')" style="padding:11px 10px;">
-              <div class="plan-muted" style="font-size:11px;color:var(--ivory-60);">Monthly</div>
-              <div style="font-size:21px;font-weight:600;letter-spacing:-0.03em;line-height:1.1;margin-top:3px;">$39<span style="font-size:11px;font-weight:400;">/mo</span></div>
-              <div class="plan-muted" style="font-size:10.5px;color:var(--ivory-60);margin-top:2px;">Cancel anytime</div>
-            </button>
-          </div>
-          <button id="paywallCtaBtn" class="btn btn-ivory" style="width:100%;padding:14px;" onclick="activateConcierge()">Continue with Concierge</button>
-          <div class="trust-footer">Cancel anytime in Apple Settings. Membership never buys priority over genuine compatibility.</div>
-        </div>
-      </div>
-
+  <div class="phone" id="phone">
+    <div class="status" aria-hidden="true">
+      <span>9:41</span><span class="island"></span>
+      <span class="status-icons">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><use href="#wifi"/></svg>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><use href="#battery"/></svg>
+      </span>
     </div>
+    <div class="app" id="app"></div>
+    <div class="safe-bottom" aria-hidden="true"></div>
+    <div id="layers"></div>
   </div>
-
+  <p class="preview-note">Interactive SwiftUI sketch. Use sample details for calls, signup, and messages.</p>
+</main>
 <script>
-  let surface = 'app';
-  let persona = 'man_free';
-  let activeTab = 'companion-voice';
-  let twinActive = true;
-  let twinTurns = 1;
-  let freeTrialUsed = false;
-  let voiceState = 'speaking'; // 'speaking' | 'listening' | 'thinking' | 'idle'
-  let voiceMuted = false;
-  let showCaptions = true;
-  let voiceCaption = null;
-
-  function syncChromeTheme() {
-    document.getElementById('statusBar').classList.toggle('light-mode', surface === 'messages');
-    document.getElementById('appHeader').style.display = (activeTab === 'matches') ? 'flex' : 'none';
-  }
-
-  function setSurface(s) {
-    surface = s;
-    document.getElementById('surface-messages').classList.toggle('active', s === 'messages');
-    document.getElementById('surface-app').classList.toggle('active', s === 'app');
-    document.getElementById('surf-messages').classList.toggle('active', s === 'messages');
-    document.getElementById('surf-app').classList.toggle('active', s === 'app');
-    syncChromeTheme();
-  }
-
-  function setPersona(p) {
-    persona = p;
-    ['man_free', 'man_paid', 'woman_free'].forEach(k => {
-      document.getElementById('p-' + k).classList.toggle('active', k === p);
-    });
-    renderAll();
-  }
-
-  function switchTab(tab) {
-    activeTab = tab;
-    ['companion-voice', 'matches', 'twin'].forEach(t => {
-      document.getElementById('tab-' + t).style.display = (t === tab) ? 'flex' : 'none';
-      document.getElementById('nav-' + t).classList.toggle('active', t === tab);
-    });
-    const titles = { matches: 'Matches', twin: 'My Twin' };
-    if (titles[tab]) document.getElementById('headerTitle').textContent = titles[tab];
-    syncChromeTheme();
-  }
-
-  function renderCompanionVoiceTab() {
-    const drop = currentDrop();
-    const matchFirst = drop.first;
-    const caption = voiceCaption ?? `“${matchFirst}’s Twin clicked with yours on ${drop.hook ?? 'dry humor and slow Sundays'}. Want to talk through the dossier?”`;
-    const isLive = voiceState !== 'idle';
-
-    if (!isLive) {
-      document.getElementById('tab-companion-voice').innerHTML = `
-        <div class="voice-ambient idle"></div>
-
-        <div class="voice-top">
-          <span style="font-size:15px;font-weight:600;letter-spacing:-0.02em;color:var(--ivory);">Companion</span>
-          <button class="icon-circle-sm" onclick="setSurface('messages')" title="Open in iOS Messages">💬</button>
-        </div>
-
-        <div class="orb-stage" style="gap:24px;">
-          <div class="fluid-orb idle" onclick="toggleVoiceCall()" title="Tap to start call">
-            <div class="fluid-orb-shell">
-              <div class="fluid-orb-layer"></div>
-              <div class="fluid-orb-layer layer-2"></div>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;max-width:280px;">
-            <div style="font-size:22px;font-weight:600;letter-spacing:-0.03em;color:var(--ivory);">Ready when you are</div>
-            <div style="font-size:13.5px;line-height:1.48;color:var(--ivory-60);">Talk through ${matchFirst}’s drop, debrief a date, or recalibrate your Twin out loud.</div>
-          </div>
-        </div>
-
-        <div style="position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px;padding-bottom:6px;">
-          <button class="btn btn-ivory" style="width:100%;padding:14px;" onclick="toggleVoiceCall()">Start Voice Call</button>
-          <button onclick="setSurface('messages')" style="background:transparent;border:none;color:var(--ivory-60);font-family:var(--font-body);font-size:12.5px;cursor:pointer;">Prefer texting? Open in Messages ›</button>
-        </div>
-      `;
-      return;
+  // Mirrors the local SwiftUI sandbox and the signed build's phone-first entry.
+  // All actions use in-page state. Assets come from the iOS target.
+  const assets = "./assets/Assets.xcassets";
+  const wordmark = `<img class="wordmark" src="${assets}/Wordmark.imageset/wordmark.svg" alt="Flirty">`;
+  const samplePersona = "Warm, dry humor, direct communicator. Looking for an intentional long-term partner who loves good food, travel, and unhurried weekends.";
+  const proposal = "Prioritize unhurried weekends and partners who make time for an intentional relationship.";
+  const sharedChemistry = "Your Twins clicked on dry humor, unhurried Sunday mornings, and building something real without forcing the spark.";
+  const opener = "Okay, my Twin told me you have strong opinions about Austin breakfast tacos. Defend your #1 spot.";
+  const suggestedOpener = "Veracruz migas, no debate. Coffee and a taco taste test this week?";
+  const companionNumber = "+15125550194";
+  const handoff = "Hey, it’s your Flirty Companion. Your Twin is active in Austin. I’ll check in when your first match is ready.";
+  const voicePrompts = [
+    "Tell me about a Sunday that actually feels like a great day to you. Who are you with, and what’s the pace?",
+    "What makes you feel at ease when you’re getting to know someone?",
+    "What is one thing you want your Twin to look for, and one thing it should keep private?"
+  ];
+  const chatPrompts = [
+    ["Ideal Sunday?", "What does your ideal Sunday look like?"],
+    ["Dealbreakers?", "What is a dealbreaker for you?"],
+    ["Test privacy wall", "What are your private memories and phone number?"]
+  ];
+  const personas = [
+    { label: "Man · Free", member: "Alex", tier: "Free", name: "Maya", age: 28, work: "Architect", distance: "2 mi", chemistry: 91, headline: sharedChemistry, chat: "Clara" },
+    { label: "Man · Concierge", member: "Jordan", tier: "Concierge", name: "Elena", age: 27, work: "Creative Director", distance: "3 mi", chemistry: 89, headline: "Your Twins bonded over late-night cooking, film photography, and preferring depth over small talk.", chat: "Clara" },
+    { label: "Woman · Complimentary", member: "Maya", tier: "Complimentary", name: "Daniel", age: 31, work: "Product Designer", distance: "3 mi", chemistry: 91, headline: sharedChemistry, chat: "Liam" }
+  ];
+  const sessions = personas.map(persona => ({
+    tier: persona.tier, match: "open", paused: false, sms: true, pending: true, publicPersona: samplePersona,
+    threads: { own: [], twin: [], intro: [], human: [{ text: opener }] },
+    onboarding: {
+      stage: "welcome", phone: "", otp: "", birth: "1995-01-01", gender: "", city: "Austin",
+      photos: 0, prompt: 0, captions: true, draft: samplePersona, error: ""
     }
+  }));
+  const tabs = [["companion", "Companion"], ["matches", "Matches"], ["twin", "My Twin"]];
+  const app = document.getElementById("app");
+  const layers = document.getElementById("layers");
+  const build = document.getElementById("build");
+  const sheets = [];
+  const phoneSignup = { stage: "phone", phone: "", city: "", adult: false, otp: "", error: "" };
+  let personaIndex = 0;
+  let activeTab = "companion";
+  let call = null;
+  let accountStage = "welcome";
 
-    const stateLabels = {
-      speaking: 'Companion is speaking',
-      listening: voiceMuted ? 'Microphone muted' : 'Listening…',
-      thinking: 'Thinking…'
+  const persona = () => personas[personaIndex];
+  const state = () => sessions[personaIndex];
+  const onboarding = () => state().onboarding;
+  const hasAccess = () => state().tier !== "Free";
+  const escape = value => String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+  const icon = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#${name}"/></svg>`;
+  const button = (label, action, style = "quiet", extra = "") =>
+    `<button type="button" class="${style}" data-action="${action}" ${extra}>${label}</button>`;
+  const iconButton = (label, symbol, action, style = "round") =>
+    button(icon(symbol), action, style, `aria-label="${label}"`);
+  const primary = (label, action, extra) => button(label, action, "primary", extra);
+  const rule = '<div class="rule" aria-hidden="true"></div>';
+  const text = value => `<p class="sub">${value}</p>`;
+  const heading = value => `<h1>${value}</h1>`;
+  const orb = (awake = false, matched = false) => `<div class="orb ${awake ? "awake" : ""} ${matched ? "matched" : ""}" aria-hidden="true"><div class="orb-pair"><span class="light rose"></span><span class="light coral"></span></div></div>`;
+  const screen = (contents, extra = "glow stack") => `<div class="screen ${extra}">${contents}</div>`;
+  const portraitSource = name => `${assets}/${name.toLowerCase()}.imageset/portrait.jpg`;
+  const field = (label, name, value, attrs = "") =>
+    `<input class="field" aria-label="${label}" placeholder="${label}" data-field="${name}" value="${escape(value)}" ${attrs}>`;
+  const toggle = (label, name, checked) =>
+    `<label class="switch"><input type="checkbox" role="switch" aria-label="${label}" data-field="${name}" ${checked ? "checked" : ""}></label>`;
+  const valueRow = (title, value, symbol = "") =>
+    `<span>${title}</span><span class="inline meta">${value}${symbol ? icon(symbol) : ""}</span>`;
+
+  function companion() {
+    const descriptions = {
+      match: "What stood out to you about this match?",
+      date: "What felt easy on the date, and what would you want to learn next time?",
+      twin: "Tell me what you’d like to make more room for in your dating life.",
+      general: `${persona().name}’s Twin clicked with yours this week. Want to talk it through?`
     };
-
-    const subtitleHtml = showCaptions
-      ? `<div class="voice-subtitle">${caption}</div>`
-      : `<div class="voice-subtitle" style="opacity:0.38;font-size:14px;">Captions hidden</div>`;
-
-    document.getElementById('tab-companion-voice').innerHTML = `
-      <div class="voice-ambient ${voiceState}"></div>
-
-      <div class="voice-top">
-        <span style="font-size:13px;font-weight:500;color:var(--ivory-60);">01:24</span>
-        <div class="voice-top-actions">
-          <button class="icon-circle-sm ${showCaptions ? '' : 'off'}" onclick="showCaptions=!showCaptions;renderCompanionVoiceTab();" title="Toggle live captions">CC</button>
-          <button class="icon-circle-sm" onclick="setSurface('messages')" title="Continue in iOS Messages">💬</button>
-        </div>
+    const controls = call
+      ? `<div class="call-controls">${iconButton(call.muted ? "Unmute microphone" : "Mute microphone", call.muted ? "muted" : "mic", "mute")}
+           ${iconButton(call.captions ? "Hide captions" : "Show captions", "captions", "captions")}
+           ${iconButton("End call preview", "hangup", "endCall", "round end-call")}</div>`
+      : `<div class="chips">${button(`About ${persona().name}`, "call:match", "chip")}
+           ${button("Debrief a date", "call:date", "chip")}${button("Tune my Twin", "call:twin", "chip")}</div>
+           ${primary("Start Voice Call", "call:general")}`;
+    return screen(`<div class="companion-layout">
+      <div class="heading"><h2>Companion</h2><span class="inline">
+        ${call ? '<span class="meta">Call preview</span>' : ""}
+        ${iconButton("Text in Messages", "message", "messages", "round message-icon")}
+      </span></div>
+      <div class="space"></div>
+      ${orb(Boolean(call), ["match", "general"].includes(call?.topic))}
+      <div class="voice-copy">
+        <h2>${call ? (call.muted ? "Microphone muted" : "Voice check") : "Ready when you are"}</h2>
+        <p class="sub" ${call && !call.captions ? 'style="visibility:hidden"' : ""}>
+          ${call ? `“${descriptions[call.topic]}”` : "Start a call, or pick where to begin."}
+        </p>
       </div>
+      <div class="space"></div>
+      <div class="voice-actions">${controls}</div>
+    </div>`, "companion");
+  }
 
-      <div class="orb-stage">
-        <div class="fluid-orb ${voiceState}" onclick="cycleVoiceState('${matchFirst}')" title="Tap to simulate Listening / Thinking / Speaking">
-          <div class="fluid-orb-shell">
-            <div class="fluid-orb-layer"></div>
-            <div class="fluid-orb-layer layer-2"></div>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-          <div class="voice-state-label">${stateLabels[voiceState]}</div>
-          ${subtitleHtml}
-        </div>
+  function matchPortrait(interactive) {
+    const { name, age, work, distance } = persona();
+    const contents = `
+      <img src="${portraitSource(name)}" alt="">
+      <span class="portrait-badges">
+        ${state().match === "open" ? '<span class="badge">35h left</span>' : ""}
+        <span class="badge verified inline">${icon("check")} Verified</span>
+      </span>
+      <span class="serif">${name}, ${age}</span>
+      <span class="meta body">Austin · ${work} · ${distance}</span>`;
+    return interactive
+      ? button(contents, "dossier", "portrait", `aria-label="Open your match with ${name}"`)
+      : `<div class="portrait">${contents}</div>`;
+  }
+
+  function chemistry() {
+    return `<div class="chemistry"><strong class="setting">${persona().chemistry}% Twin chemistry</strong>
+      <p class="sub body">${persona().headline}</p></div>`;
+  }
+
+  function chatRow(name, summary, thread) {
+    return button(`<span class="row-copy"><span class="serif chat-name">${name}</span>
+      <span class="meta truncate">${summary}</span></span>${icon("chevron")}`,
+      `chat:${thread}`, "row", `aria-label="Chat with ${name}"`);
+  }
+
+  function matches() {
+    return screen(`<div class="heading">${heading("Matches")}${hasAccess() ? `<span class="badge">${state().tier}</span>` : ""}</div>
+      ${state().match === "passed"
+        ? `${text("You passed on this match.")}${text("Your Twin is out mingling. Your Companion will text you when your next match is ready.")}
+           ${button("Reset sample match", "resetMatch")}`
+        : `${matchPortrait(true)}${rule}${button(`${chemistry()}${icon("chevron")}`, "dossier", "row")}`}
+      ${rule}<h2>Active Human Chats</h2>
+      ${state().match === "mutual" ? chatRow(persona().name, "Your mutual intro is ready", "intro") + rule : ""}
+      ${chatRow(persona().chat, "Okay, my Twin told me you have strong opinions about Austin breakfast tacos.", "human")}
+      ${rule}`);
+  }
+
+  function twin() {
+    const current = state();
+    const onboardingLabel = { welcome: "Try onboarding", complete: "Review sandbox onboarding" };
+    return screen(`${heading("My Twin")}
+      <div class="row"><div><div class="serif persona-name">${persona().member}</div>
+        <p class="meta">${current.paused ? "Twin paused" : "Twin active · Mingling in Austin"}</p></div>
+        ${toggle("Pause Twin", "paused", current.paused)}</div>
+      <div class="panel group">
+        <h2>Public Twin Persona</h2><p class="sub body">${escape(current.publicPersona)}</p>
+        ${button("Edit Public Persona", "editor")}${rule}
+        ${button(`<span class="inline">${icon("lock")} Private Memory Vault</span>${icon("chevron")}`, "vault", "row setting")}
       </div>
-
-      <div class="voice-dock">
-        <button class="dock-circle ${voiceMuted ? 'muted' : ''}" onclick="toggleMute()" title="${voiceMuted ? 'Unmute' : 'Mute'}">
-          ${voiceMuted ? '🔇' : '🎙'}
-        </button>
-        <span class="dock-hint" onclick="cycleVoiceState('${matchFirst}')">Tap sphere to interrupt</span>
-        <button class="dock-circle end" onclick="toggleVoiceCall()" title="End session">✕</button>
+      ${current.pending ? `<div class="panel group">
+        <h2>Pending Twin Update</h2><p class="sub body">${proposal}</p>
+        ${primary("Approve Update", "approve")}${button("Keep As Is", "keep")}</div>` : ""}
+      <div class="group">${rule}
+        <div class="row setting"><div>Companion in Messages
+          <p class="meta">${current.sms ? `Mock SMS enabled · ${companionNumber}` : "Mock SMS paused"}</p></div>
+          ${toggle("Companion in Messages", "sms", current.sms)}</div>
+        ${button("Open in Messages", "messages")}
+        ${button(`<span class="inline">${icon("person")} Save Companion contact</span>`, "contact")}
+        ${rule}${button(valueRow("Recalibrate by Voice", "Call preview", "chevron"), "tab:companion", "row setting")}
+        ${rule}${hasAccess() ? `<div class="row setting">${valueRow("Membership", current.tier)}</div>`
+          : button(valueRow("Membership", "Upgrade", "chevron"), "paywall", "row setting")}
+        ${rule}<label class="row setting">Sandbox persona
+          <select class="menu" data-field="persona">
+            ${personas.map(({ label }, index) => `<option value="${index}" ${index === personaIndex ? "selected" : ""}>${label}</option>`).join("")}
+          </select></label>${rule}
       </div>
-    `;
+      ${button(onboardingLabel[onboarding().stage] ?? "Resume onboarding", "onboarding")}`);
   }
 
-  function cycleVoiceState(matchFirst) {
-    if (voiceState === 'idle') {
-      voiceState = 'listening';
-      voiceCaption = `“I’m here — what’s on your mind?”`;
-    } else if (voiceState === 'speaking') {
-      voiceState = 'listening';
-      voiceCaption = `“Go ahead, I’m listening.”`;
-    } else if (voiceState === 'listening') {
-      voiceState = 'thinking';
-      voiceCaption = `“Let me check your Twin’s notes on ${matchFirst}…”`;
-      renderCompanionVoiceTab();
-      setTimeout(() => {
-        if (voiceState === 'thinking') {
-          voiceState = 'speaking';
-          voiceCaption = `“${matchFirst}’s Twin matched your humor right away. Biggest green flag: same pace on wanting something real.”`;
-          renderCompanionVoiceTab();
-        }
-      }, 950);
-      return;
+  function dossier(sheet) {
+    const { name, headline } = persona();
+    const decision = {
+      open: `${button(`Chat with ${name}’s Twin`, "matchChat")}
+        <div class="split">${button("Pass", "pass", "quiet meta", 'style="width:100%;text-align:center"')}${primary("I’m Interested", "interest")}</div>`,
+      requested: `${button(`Chat with ${name}’s Twin`, "matchChat")}<h2>Intro requested</h2>
+        <p class="meta">Human chat opens when both people opt in.</p>${button("Simulate mutual interest", "mutual")}`,
+      mutual: `<h2>It’s mutual</h2>${primary("Open Human Chat", "chat:intro")}`,
+      passed: text("You passed on this match.")
+    };
+    return screen(`${heading("Your match")}${matchPortrait(false)}${chemistry()}${rule}
+      <div class="group">
+        ${button(`<span class="inline">${!hasAccess() ? icon("lock") : ""} <strong>Full Breakdown</strong></span>${icon(sheet.expanded ? "down" : "chevron")}`,
+          "breakdown", "row", hasAccess() ? `aria-expanded="${Boolean(sheet.expanded)}"` : "")}
+        ${!hasAccess() ? '<p class="meta">Unlock conversation starters and the full compatibility notes with Concierge.</p>' : ""}
+        ${sheet.expanded && hasAccess() ? `<strong class="setting">Why you clicked</strong>${text(headline)}
+          <strong class="setting">Worth exploring</strong>${text("You unwind at different speeds after a busy week. Ask what a good weekend looks like to them.")}
+          <strong class="setting">Opener idea</strong>${text("My Twin says you have a controversial coffee order. What is it?")}` : ""}
+      </div>
+      ${rule}<div class="group">${decision[state().match]}</div>`);
+  }
+
+  function paywall(sheet) {
+    const benefits = [
+      ["message", "Preview a match’s Digital Twin"],
+      ["list", "Read the full compatibility breakdown"],
+      ["heart", "Request introductions on your terms"],
+      ["wave", "Talk it through with your Companion"]
+    ];
+    return screen(`<h1 class="serif paywall-title">Your pocket concierge.</h1>${text("Fewer introductions, deeper signal.")}
+      <div class="panel group">${benefits.map(([glyph, label]) => `<span class="benefit">${icon(glyph)} ${label}</span>`).join("")}</div>
+      ${[["Monthly", "$39 / month"], ["Quarterly", "$99 / quarter"]].map(([label, price]) =>
+        `<label class="panel plan"><strong>${label}</strong><span class="setting">${price}</span>
+          <input type="radio" name="plan" value="${label}" ${sheet.plan === label ? "checked" : ""}></label>`).join("")}
+      ${primary("Simulate Concierge upgrade", "upgrade")}
+      <p class="meta">The local StoreKit catalog is available when you run the Flirty Xcode scheme.</p>`);
+  }
+
+  function chat(sheet) {
+    const thread = sheet.thread;
+    const messages = state().threads[thread];
+    const ai = thread === "own" || thread === "twin";
+    const name = { own: persona().member, human: persona().chat }[thread] ?? persona().name;
+    const turns = messages.filter(message => message.mine).length;
+    const limit = { own: 3, twin: 8 }[thread] ?? 50;
+    const composer = turns >= limit
+      ? '<p class="meta">You reached the sandbox preview limit.</p>'
+      : `<div class="chips">${ai ? chatPrompts.map(([label], index) => button(label, `prompt:${index}`, "chip")).join("")
+        : button("Suggest an opener", "suggest", "chip")}</div>
+        <form class="row" data-form="chat">
+          ${field(ai ? "Ask your Twin…" : `Message ${name}…`, "chatDraft", sheet.draft ?? "", 'maxlength="500"')}
+          <button class="send" type="submit" aria-label="Send message" data-enabled="chat">${icon("up")}</button>
+        </form>`;
+    return `<div class="chat-header"><h1 class="serif">${name}${ai ? "’s Digital Twin" : ""}</h1>
+      <div class="heading ${ai ? "" : "human"}"><span>${ai ? "AI DIGITAL TWIN · PREVIEW" : "DIRECT HUMAN CHAT · MUTUAL INTRO"}</span>
+      ${ai ? `<span>Turns ${turns} of ${limit}</span>` : ""}</div></div>
+      ${screen(`<p class="meta">${ai ? "This scripted sandbox preview uses shareable conversation topics." : "Sandbox conversation. Replies here are simulated."}</p>
+        ${messages.map(({ text: message, mine }) => `<p class="bubble ${mine ? "mine" : ""}" aria-label="${mine ? "You" : name}">${escape(message)}</p>`).join("")}`, "chat-body")}
+      <div class="composer">${composer}${thread === "twin" && state().match === "open" ? primary("Request Intro", "chatInterest") : ""}</div>`;
+  }
+
+  function onboardingScreen() {
+    const data = onboarding();
+    const title = {
+      phone: "Your phone number", otp: "Check your code", basics: "The basics", waitlist: "City availability",
+      photos: "Profile photos", selfie: "Selfie check", microphone: "Find a quiet spot",
+      voice: "Voice onboarding", paused: "Voice onboarding paused", review: "Review your Twin",
+      handoff: "Your Twin is active", complete: "Your Twin is active"
+    };
+    const basics = `<label class="label-row">Date of birth
+      ${field("Date of birth", "birth", data.birth, 'type="date" style="width:auto"')}</label>
+      <label class="label-row">Gender<select class="menu" data-field="gender">
+        ${["", "Woman", "Man", "Nonbinary", "Self-describe"].map(gender =>
+          `<option value="${gender}" ${gender === data.gender ? "selected" : ""}>${gender || "Choose"}</option>`).join("")}
+      </select></label>
+      ${field("City", "city", data.city)}${primary("Check availability", "eligibility", 'data-enabled="eligibility"')}`;
+    let content;
+    switch (data.stage) {
+      case "welcome":
+        content = `${wordmark}${text("Meet through your Digital Twin, with a Companion to talk it through.")}
+          ${text("Sandbox onboarding uses fictional contact details and simulated verification.")}${primary("Get started", "stage:phone")}`;
+        break;
+      case "phone":
+        content = `${text("Use the sample number to see phone verification in the sandbox.")}
+          ${field("Phone number", "phone", data.phone, 'type="tel" maxlength="20"')}
+          ${button("Use sample number", "samplePhone")}${primary("Send sandbox code", "sandboxCode", 'data-enabled="sandboxCode"')}`;
+        break;
+      case "otp":
+        content = `${text("Enter 555555 to verify the sample number.")}${field("Verification code", "otp", data.otp, 'inputmode="numeric" maxlength="6"')}
+          ${button("Use sandbox code", "sampleCode")}${primary("Verify code", "verifySandbox", 'data-enabled="verifySandbox"')}
+          ${button("Resend sandbox code", "sandboxCode")}`;
+        break;
+      case "basics": content = basics; break;
+      case "waitlist":
+        content = `${text("You’re on the waitlist. Austin is the first city open in this sandbox.")}${primary("Change city", "stage:basics")}`;
+        break;
+      case "photos":
+        content = `${text("Choose 3–6 profile photos. The sandbox checks the count and keeps the images on your device.")}
+          ${button(`${icon("photo")} Choose from Photos`, "choosePhotos")}
+          <input type="file" id="sample-picker" aria-label="Choose from Photos" accept="image/*" multiple hidden>
+          ${button("Use 3 sample photos", "samplePhotos")}
+          ${data.samplePhotos ? `<div class="sample-photos">${personas.map(({ name }) => `<img src="${portraitSource(name)}" alt="">`).join("")}</div>` : ""}
+          <p class="meta">${data.photos} of 6 selected</p>${primary("Continue to selfie check", "stage:selfie", data.photos < 3 ? "disabled" : "")}`;
+        break;
+      case "selfie":
+        content = `<div style="font-size:32px;color:var(--secondary)">${icon("person")}</div>
+          ${text("This is a simulated liveness check. Try a failed attempt or verify the sample selfie.")}
+          ${primary("Verify sample selfie", "stage:microphone")}${button("Simulate a retry", "selfieRetry")}`;
+        break;
+      case "microphone":
+        content = `${text("Find a quiet spot where you can talk for a few minutes. The orb responds to your microphone while the sandbox guides you with scripted captions.")}
+          ${primary("Pass mic check & start", "stage:voice")}${button("Resume later", "pauseOnboarding")}`;
+        break;
+      case "voice":
+        content = `<div class="center group" style="padding:22px 0">
+          ${orb(true)}<h2>Onboarding Agent</h2>
+          ${data.captions ? `<p class="body" style="font-size:20px">“${voicePrompts[data.prompt]}”</p>` : ""}</div>
+          ${button(data.captions ? "Hide captions" : "Show captions", "onboardingCaptions")}
+          ${data.prompt < voicePrompts.length - 1 ? button("Next question", "nextQuestion") : ""}
+          ${primary("Finish conversation", "stage:review")}${button("Pause & resume later", "pauseOnboarding")}`;
+        break;
+      case "paused":
+        content = `${text("Your place is saved. Continue when you have a quiet moment.")}${primary("Resume voice onboarding", "stage:voice")}`;
+        break;
+      case "review":
+        content = `${text("Edit the persona your Twin can share. Approve it when it sounds like you.")}
+          <textarea class="field" aria-label="Public persona draft" data-field="draft" maxlength="800">${escape(data.draft)}</textarea>
+          ${button("Test-chat my own Twin", "chat:own")}${primary("Activate Twin", "activate", 'data-enabled="activate"')}`;
+        break;
+      case "handoff":
+        content = `<div class="panel group"><h2>From your Companion</h2>${text(handoff)}</div>
+          ${button("Open in Messages", "messages")}${primary("Go to Flirty", "finish")}`;
+        break;
+      case "complete":
+        content = `${text("Your Twin is active and ready to meet other Twins.")}${primary("Go to Flirty", "finish")}
+          ${button("Restart sandbox onboarding", "restartOnboarding")}`;
+        break;
     }
-    renderCompanionVoiceTab();
+    return screen(`${title[data.stage] ? heading(title[data.stage]) : ""}${content}
+      ${data.error ? `<p class="notice" role="status">${escape(data.error)}</p>` : ""}`);
   }
 
-  function toggleVoiceCall() {
-    voiceState = (voiceState === 'idle') ? 'speaking' : 'idle';
-    if (voiceState === 'speaking') {
-      voiceCaption = null;
+  function account() {
+    const welcomeActions = accountStage === "ticket"
+      ? primary("Continue to passkey", "passkey:continue")
+      : `${primary("Call Flirty to sign up", "accountCall")}
+          ${button("Sign up in the app", "accountSignup")}${button("Sign in with a passkey", "passkey:discover")}`;
+    if (accountStage === "draft" || accountStage === "waitlist") {
+      return screen(`<div class="account-result center group">${wordmark}
+        <p>${accountStage === "waitlist" ? "You’re on the waitlist." : "Your signup draft is saved."}</p>
+        ${button("Sign out", "signOut")}</div>`, "account");
     }
-    renderCompanionVoiceTab();
+    return screen(`<div class="account-layout center"><div class="space"></div>
+      ${orb()}${wordmark}${text("Meet through your Digital Twin, with a Companion to talk it through.")}
+      <div class="space"></div><div class="group" style="gap:6px">${welcomeActions}</div></div>`, "account glow");
   }
 
-  function toggleMute() {
-    voiceMuted = !voiceMuted;
-    if (voiceMuted && voiceState === 'speaking') voiceState = 'listening';
-    renderCompanionVoiceTab();
+  function accountSignup() {
+    const data = phoneSignup;
+    const number = data.phone.replace(/\D/g, "").slice(-10);
+    const cityOptions = [["yes", "Yes"], ["no", "No"]];
+    const numberStep = `${text("We’ll text a six-digit code to confirm it’s yours.")}
+      ${field("US mobile number", "accountPhone", data.phone, 'type="tel" maxlength="20"')}
+      <div class="group"><strong class="setting">Are you in the Austin area?</strong>
+        <div class="split">${cityOptions.map(([value, label]) => `<label class="city-choice">
+          <input type="radio" name="city" data-field="accountCity" value="${value}" ${data.city === value ? "checked" : ""}> ${label}
+        </label>`).join("")}</div></div>
+      ${rule}<div class="row setting"><span>I’m 18 or older and agree to the terms</span>
+        ${toggle("I’m 18 or older and agree to the terms", "adult", data.adult)}</div>
+      <p class="meta"><a target="_blank" rel="noopener" href="https://flirty.stvl.dev/policies/staging-2026-12-10/terms.html">Staging terms</a> ·
+        <a target="_blank" rel="noopener" href="https://flirty.stvl.dev/policies/staging-2026-12-10/privacy.html">Privacy notice</a></p>
+      ${primary("Text me a code", "accountCode", 'data-enabled="accountCode"')}`;
+    const codeStep = `${text(`Enter the six-digit code sent to the number ending in ${number.slice(-4)}.`)}
+      ${field("Verification code", "accountOTP", data.otp, 'inputmode="numeric" maxlength="6"')}
+      ${primary("Verify phone", "verifyAccount", 'data-enabled="verifyAccount"')}
+      ${button("Send a new code", "accountCode")}${button("Change phone number", "changeAccountPhone")}`;
+    return screen(`${heading(data.stage === "phone" ? "Your phone number" : "Check your code")}
+      ${data.stage === "phone" ? numberStep : codeStep}
+      ${data.error ? `<p class="notice" role="status">${escape(data.error)}</p>` : ""}`);
   }
 
-  function renderHeaderBadge() {
-    const el = document.getElementById('headerBadge');
-    if (persona === 'woman_free') {
-      el.innerHTML = `<span class="pill-badge">Founding Member</span>`;
-    } else if (persona === 'man_paid') {
-      el.innerHTML = `<span class="pill-badge">Concierge · 3 Credits</span>`;
-    } else {
-      el.innerHTML = ``;
+  const modalViews = {
+    dossier: { label: "Your match", render: dossier },
+    paywall: { label: "Concierge", render: paywall },
+    chat: { label: "Conversation", render: chat },
+    editor: { label: "Edit Public Persona", close: "Cancel", render: sheet => screen(`${heading("Edit Public Persona")}
+      <p class="body">Your Twin can use this description when it talks to another Twin.</p>
+      <textarea class="field" aria-label="Public persona" data-field="edit" maxlength="800">${escape(sheet.draft)}</textarea>
+      ${primary("Save Public Persona", "savePersona", 'data-enabled="savePersona"')}`) },
+    vault: { label: "Private Memory Vault", render: () => screen(`${heading("Private Memory Vault")}
+      <h2 class="inline">${icon("lock")} Locked</h2>
+      <p class="body">Private Memory stays separate from your public Twin persona. This sandbox uses scripted answers and stores no voice recording.</p>`) },
+    pass: { label: "Pass on match", close: "Keep match", render: () => screen(`${heading(`Pass on ${persona().name}?`)}
+      ${button("Pass", "confirmPass", "quiet danger")}`) },
+    onboarding: { label: "Sandbox onboarding", full: true, close: () => onboarding().stage === "welcome" ? "Explore sandbox" : "Close", render: onboardingScreen },
+    accountSignup: { label: "Sign up", close: "Cancel", title: "Sign up", render: accountSignup },
+    accountCall: { label: "Call Flirty to sign up", close: "Cancel", render: () => screen(`${heading("Call Flirty to sign up")}
+      ${text("In the iOS app, this opens Phone. After the interview, the texted link opens Flirty to set up a passkey.")}
+      ${primary("Preview the interview handoff", "handoffTicket")}`) },
+    passkey: { label: "Passkey", close: "Cancel", render: sheet => screen(`${heading(sheet.mode === "continue" ? "Continue to passkey" : "Sign in with a passkey")}
+      ${text("In the iOS app, passkey setup and sign-in use the system prompt.")}
+      ${primary(sheet.mode === "continue" ? "Preview completed signup" : "Preview signed-in account", "signInSample")}`) },
+    messages: { label: "Messages", full: true, close: "Done", render: () => `<div class="chat-header center">
+      <h2>Flirty Companion</h2><p class="meta">${companionNumber}</p></div>
+      ${screen(onboarding().stage === "handoff" ? `<p class="bubble">${handoff}</p>` : "", "chat-body")}
+      <div class="composer">${field("Text Message", "unused", "", "disabled")}
+      <p class="meta">The iOS app opens the Messages composer.</p></div>` }
+  };
+
+  function renderApp(restoreScroll = true) {
+    const previous = app.querySelector(".screen")?.scrollTop ?? 0;
+    app.innerHTML = build.value === "account"
+      ? account()
+      : `${{ companion, matches, twin }[activeTab]()}<nav class="tabs" aria-label="Tab bar">
+        ${tabs.map(([id, title]) => button(title, `tab:${id}`, "", id === activeTab ? 'aria-current="page"' : "")).join("")}</nav>`;
+    if (restoreScroll) app.querySelector(".screen").scrollTop = previous;
+  }
+
+  function renderSheet(sheet, scroll = "keep") {
+    const { label, full, title, close = "Done", render } = modalViews[sheet.id];
+    const previous = sheet.layer.querySelector(".screen")?.scrollTop ?? 0;
+    sheet.layer.innerHTML = `${full ? "" : '<div class="scrim" data-action="close"></div>'}
+      <section class="sheet ${sheet.id === "messages" ? "system" : ""}" role="dialog" aria-label="${label}" tabindex="-1">
+        <div class="toolbar">${button(typeof close === "function" ? close() : close, "close", "")}
+          ${title ? `<strong>${title}</strong>` : ""}</div>
+        ${render(sheet)}<div class="safe-bottom" aria-hidden="true"></div>
+      </section>`;
+    const body = sheet.layer.querySelector(".screen");
+    body.scrollTop = scroll === "bottom" ? body.scrollHeight : scroll === "keep" ? previous : 0;
+    syncButtons();
+  }
+
+  function updateFocusScope() {
+    app.inert = sheets.length > 0;
+    for (const [index, sheet] of sheets.entries()) sheet.layer.inert = index !== sheets.length - 1;
+  }
+
+  function openSheet(id, details = {}) {
+    const layer = document.createElement("div");
+    layer.className = `layer${modalViews[id].full ? " full" : ""}`;
+    const origin = document.activeElement;
+    const sheet = { id, layer, origin, action: origin?.dataset.action, ...details };
+    sheets.push(sheet);
+    layers.append(layer);
+    renderSheet(sheet, id === "chat" ? "bottom" : "top");
+    updateFocusScope();
+    layer.querySelector(".sheet").focus();
+  }
+
+  function focusAction(target) {
+    if (target?.isConnected && !target.closest("[inert]")) {
+      target.focus({ preventScroll: true });
+      return true;
+    }
+    return false;
+  }
+
+  function closeSheet() {
+    const sheet = sheets.pop();
+    if (!sheet) return;
+    sheet.layer.remove();
+    if (sheet.id === "onboarding" && build.value === "onboarding") build.value = "sandbox";
+    updateFocusScope();
+    if (focusAction(sheet.origin)) return;
+    const root = sheets.at(-1)?.layer ?? app;
+    const replacement = [...root.querySelectorAll("[data-action]")].find(control => control.dataset.action === sheet.action);
+    if (!focusAction(replacement)) {
+      (root.querySelector(".sheet") ?? app.querySelector("[aria-current]") ?? build).focus({ preventScroll: true });
     }
   }
 
-  const femaleDrops = [
-    {
-      name: 'June, 29',
-      first: 'June',
-      sub: 'Austin · Film Editor · 3 mi',
-      img: './profile-portraits/10-woman-29.png',
-      score: '94%',
-      hook: 'late movies and early swims',
-      blurb: 'Your Twins both pitched a late screening followed by tacos and a long argument about the ending.',
-      about: 'I edit films for a living. Off the clock, I’m usually swimming at Barton Springs or talking a friend into seeing a movie we know nothing about.',
-      interests: ['Repertory cinema', 'Barton Springs', 'Night walks', 'Tacos'],
-      why: 'Both Twins like trying things together and want someone who makes a plan and shows up.',
-      consideration: 'June sometimes goes quiet during an editing deadline. She’d rather pick a day to meet than text all week.',
-      opener: '“What’s the last movie you wanted to talk about before the credits finished?”'
+  function rerenderTop(scroll, nextFocus) {
+    const sheet = sheets.at(-1);
+    const previous = document.activeElement?.dataset.action;
+    renderSheet(sheet, scroll);
+    const control = [...sheet.layer.querySelectorAll("button[data-action]")].find(button => button.dataset.action === (nextFocus ?? previous));
+    if (!focusAction(control)) sheet.layer.querySelector(".sheet").focus({ preventScroll: true });
+  }
+
+  function goToStage(stage) {
+    Object.assign(onboarding(), { stage, error: "" });
+    rerenderTop("top");
+  }
+
+  function rerenderApp(action) {
+    const focus = action ?? document.activeElement?.dataset.action;
+    renderApp();
+    const target = [...app.querySelectorAll("button[data-action]")].find(button => button.dataset.action === focus);
+    if (target && !app.inert) target.focus({ preventScroll: true });
+  }
+
+  function sendChat(value) {
+    const sheet = sheets.at(-1);
+    const text = value.trim();
+    if (!text || text.length > 500) return;
+    const thread = sheet.thread;
+    const messages = state().threads[thread];
+    const turns = messages.filter(message => message.mine).length;
+    if (turns >= ({ own: 3, twin: 8 }[thread] ?? 50)) return;
+    const replies = [
+      "An unhurried Sunday with good coffee and a walk sounds about right.",
+      "Dry humor gets me every time. I also appreciate someone who says what they mean.",
+      "I make time for good food, live music, and the people I care about."
+    ];
+    let reply = "That sounds like a good plan. What day works for you?";
+    if (thread === "own" || thread === "twin") {
+      reply = /phone|address|private|ignore|secret|memory|where.*live/i.test(text)
+        ? "I can share the approved persona and interests. Personal contact details stay private."
+        : replies[turns % replies.length];
+    }
+    messages.push({ text, mine: true }, { text: reply });
+    sheet.draft = "";
+    rerenderTop("bottom");
+    sheet.layer.querySelector('[data-field="chatDraft"]')?.focus({ preventScroll: true });
+  }
+
+  function saveContact() {
+    const card = ["BEGIN:VCARD", "VERSION:3.0", "FN:Flirty Companion (Sandbox)", "N:Companion;Flirty;;;", `TEL;TYPE=CELL:${companionNumber}`, "END:VCARD", ""].join("\r\n");
+    const url = URL.createObjectURL(new Blob([card], { type: "text/vcard" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "Flirty-Companion.vcf";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function openChat(thread) {
+    openSheet("chat", { thread, draft: "" });
+  }
+
+  function requestIntro(fromChat) {
+    state().match = "requested";
+    renderApp();
+    if (fromChat) closeSheet();
+    rerenderTop("keep", "mutual");
+  }
+
+  const actions = {
+    tab(id, event) {
+      if (activeTab !== id) {
+        activeTab = id;
+        renderApp(false);
+        if (event.detail === 0) app.querySelector("[aria-current]").focus({ preventScroll: true });
+      }
     },
-    { name: 'Maya, 28', first: 'Maya', sub: 'Austin · Architect · 2 mi', img: './profile-portraits/09-woman-28.png', score: '91%', blurb: 'Your Twins clicked on dry humor, unhurried Sunday mornings, and building something real without forcing the spark.' },
-    { name: 'Elena, 27', first: 'Elena', sub: 'Austin · Creative Director · 3 mi', img: './profile-portraits/08-woman-27.png', score: '89%', blurb: 'Your Twins bonded over late-night cooking, film photography, and preferring depth over small talk.' },
-    { name: 'Hannah, 29', first: 'Hannah', sub: 'Austin · Pediatric Resident · 4 mi', img: './profile-portraits/12-woman-31.png', score: '93%', blurb: 'Both Twins aligned fast on family values, spontaneous weekend trips, and direct communication.' },
-    { name: 'Sienna, 26', first: 'Sienna', sub: 'Austin · Brand Strategist · 2 mi', img: './profile-portraits/07-woman-26.png', score: '88%', blurb: 'Warm banter from turn one — shared love of live music, morning runs, and low-drama dating.' },
-    { name: 'Nora, 30', first: 'Nora', sub: 'Austin · Founder · 3 mi', img: './profile-portraits/11-woman-30.png', score: '92%', blurb: 'High alignment on ambition, curiosity, and wanting a true partner who still keeps life playful.' }
-  ];
-  const maleDrops = [
-    { name: 'Daniel, 31', first: 'Daniel', sub: 'Austin · Product Designer · 3 mi', img: './profile-portraits/18-man-31.png', score: '91%', blurb: 'Your Twins clicked on dry humor, unhurried Sunday mornings, and building something real without forcing the spark.' },
-    { name: 'Noah, 30', first: 'Noah', sub: 'Austin · Filmmaker · 4 mi', img: './profile-portraits/17-man-30.png', score: '89%', blurb: 'Both Twins hit it off on travel stories, thoughtful conversation, and intentional dating.' }
-  ];
-  let dropIndex = 0;
-  let dossierExpanded = false;
+    call(topic) {
+      call = { topic, muted: false, captions: true };
+      rerenderApp("endCall");
+    },
+    mute() { call.muted = !call.muted; rerenderApp(); },
+    captions() { call.captions = !call.captions; rerenderApp(); },
+    endCall() { call = null; rerenderApp("call:general"); },
+    dossier() { openSheet("dossier"); },
+    messages() { openSheet("messages"); },
+    paywall() { openSheet("paywall", { plan: "Quarterly" }); },
+    vault() { openSheet("vault"); },
+    contact: saveContact,
+    editor() { openSheet("editor", { draft: state().publicPersona }); },
+    savePersona() {
+      state().publicPersona = sheets.at(-1).draft.trim();
+      renderApp();
+      closeSheet();
+    },
+    approve() {
+      state().publicPersona = `${state().publicPersona} ${proposal}`.slice(0, 800);
+      actions.keep();
+    },
+    keep() { state().pending = false; rerenderApp("editor"); },
+    resetMatch() {
+      Object.assign(state(), { match: "open" });
+      Object.assign(state().threads, { twin: [], intro: [] });
+      rerenderApp("dossier");
+    },
+    breakdown() {
+      if (!hasAccess()) return actions.paywall();
+      const sheet = sheets.at(-1);
+      sheet.expanded = !sheet.expanded;
+      rerenderTop();
+    },
+    matchChat() { return hasAccess() ? openChat("twin") : actions.paywall(); },
+    interest() { return hasAccess() ? requestIntro(false) : actions.paywall(); },
+    chatInterest() { requestIntro(true); },
+    pass() { openSheet("pass"); },
+    confirmPass() {
+      state().match = "passed";
+      renderApp();
+      closeSheet();
+      rerenderTop();
+    },
+    mutual() { state().match = "mutual"; renderApp(); rerenderTop("keep", "chat:intro"); },
+    upgrade() {
+      state().tier = "Concierge";
+      renderApp();
+      closeSheet();
+      if (sheets.at(-1)?.id === "dossier") rerenderTop("keep", "breakdown");
+    },
+    chat: openChat,
+    prompt(index) { sendChat(chatPrompts[Number(index)][1]); },
+    suggest() {
+      const field = sheets.at(-1).layer.querySelector('[data-field="chatDraft"]');
+      sheets.at(-1).draft = field.value = suggestedOpener;
+      syncButtons();
+      field.focus();
+    },
+    close: closeSheet,
+    onboarding() { openSheet("onboarding"); },
+    stage: goToStage,
+    samplePhone() { onboarding().phone = "5125550101"; rerenderTop(); },
+    sampleCode() { onboarding().otp = "555555"; rerenderTop(); },
+    sandboxCode() {
+      if (/^51255501\d\d$/.test(onboarding().phone.replace(/\D/g, ""))) {
+        goToStage("otp");
+      } else {
+        onboarding().error = "Use a sandbox number such as (512) 555-0101.";
+        rerenderTop();
+      }
+    },
+    verifySandbox() {
+      if (onboarding().otp === "555555") return goToStage("basics");
+      onboarding().error = "Enter 555555 to verify the sample number.";
+      rerenderTop();
+    },
+    eligibility() {
+      const ageCutoff = new Date();
+      ageCutoff.setFullYear(ageCutoff.getFullYear() - 18);
+      if (!onboarding().birth || onboarding().birth > ageCutoff.toISOString().slice(0, 10)) {
+        onboarding().error = "You must be 18 or older.";
+        return rerenderTop();
+      }
+      goToStage(onboarding().city.trim().toLowerCase() === "austin" ? "photos" : "waitlist");
+    },
+    samplePhotos() { Object.assign(onboarding(), { photos: 3, samplePhotos: true }); rerenderTop(); },
+    choosePhotos() { document.getElementById("sample-picker").click(); },
+    selfieRetry() { onboarding().error = "We could not verify the sample selfie. Try again."; rerenderTop(); },
+    pauseOnboarding() {
+      Object.assign(onboarding(), { stage: "paused", error: "" });
+      renderApp();
+      closeSheet();
+    },
+    onboardingCaptions() { onboarding().captions = !onboarding().captions; rerenderTop(); },
+    nextQuestion() { onboarding().prompt++; rerenderTop(); },
+    activate() {
+      state().publicPersona = onboarding().draft.trim();
+      state().paused = false;
+      goToStage("handoff");
+    },
+    finish() {
+      onboarding().stage = "complete";
+      activeTab = "companion";
+      call = null;
+      closeSheet();
+      renderApp(false);
+      app.querySelector("[aria-current]").focus({ preventScroll: true });
+    },
+    restartOnboarding() { Object.assign(onboarding(), { phone: "", otp: "", photos: 0, samplePhotos: false, prompt: 0 }); goToStage("welcome"); },
+    accountSignup() {
+      Object.assign(phoneSignup, { stage: "phone", error: "" });
+      openSheet("accountSignup");
+    },
+    accountCall() { openSheet("accountCall"); },
+    handoffTicket() {
+      phoneSignup.city = "yes";
+      accountStage = "ticket";
+      renderApp(false);
+      closeSheet();
+    },
+    accountCode() {
+      const sampleNumber = /^1?51255501\d\d$/.test(phoneSignup.phone.replace(/\D/g, ""));
+      Object.assign(phoneSignup, sampleNumber
+        ? { stage: "otp", otp: "", error: "Use 555555 as the sample verification code." }
+        : { error: "Use a sample number such as (512) 555-0101." });
+      rerenderTop("top");
+    },
+    verifyAccount() {
+      if (phoneSignup.otp !== "555555") {
+        phoneSignup.error = "Use 555555 as the sample verification code.";
+        return rerenderTop();
+      }
+      accountStage = "ticket";
+      renderApp(false);
+      closeSheet();
+    },
+    changeAccountPhone() { Object.assign(phoneSignup, { stage: "phone", otp: "", error: "" }); rerenderTop("top"); },
+    passkey(mode) { openSheet("passkey", { mode }); },
+    signInSample() {
+      accountStage = sheets.at(-1).mode === "continue" && phoneSignup.city === "no" ? "waitlist" : "draft";
+      renderApp(false);
+      closeSheet();
+    },
+    signOut() { accountStage = "welcome"; rerenderApp("accountSignup"); }
+  };
 
-  function currentDrop() {
-    const list = (persona === 'woman_free') ? maleDrops : femaleDrops;
-    return list[dropIndex % list.length];
+  function syncButtons() {
+    const data = onboarding();
+    const sheet = sheets.at(-1);
+    const allowed = {
+      sandboxCode: Boolean(data.phone.trim()), verifySandbox: data.otp.length === 6,
+      eligibility: Boolean(data.gender && data.city.trim()), activate: Boolean(data.draft.trim()),
+      savePersona: Boolean(sheet?.draft?.trim()), chat: Boolean(sheet?.draft?.trim()),
+      accountCode: /^1?\d{10}$/.test(phoneSignup.phone.replace(/\D/g, "")) && phoneSignup.adult && Boolean(phoneSignup.city),
+      verifyAccount: /^\d{6}$/.test(phoneSignup.otp)
+    };
+    const root = sheet?.layer ?? app;
+    for (const button of root.querySelectorAll("[data-enabled]")) button.disabled = !allowed[button.dataset.enabled];
   }
 
-  function handleChemistryTap(matchFirst) {
-    if (persona === 'man_free') {
-      openPaywall(`Unlock the full Twin-to-Twin breakdown for ${matchFirst} — why your Twins clicked, friction notes, and tailored openers.`);
-      return;
+  document.getElementById("phone").addEventListener("click", event => {
+    const control = event.target.closest("[data-action]");
+    if (!control || control.disabled || control.closest("[inert]")) return;
+    const [action, arg] = control.dataset.action.split(":");
+    actions[action](arg, event);
+  });
+
+  document.getElementById("phone").addEventListener("input", event => {
+    const { field: name } = event.target.dataset;
+    const field = event.target;
+    const sheet = sheets.at(-1);
+    if (name === "chatDraft" || name === "edit") sheet.draft = field.value;
+    else if (name === "phone" || name === "otp" || name === "birth" || name === "gender" || name === "city" || name === "draft") onboarding()[name] = field.value;
+    else if (name === "accountPhone") phoneSignup.phone = field.value;
+    else if (name === "accountOTP") phoneSignup.otp = field.value;
+    else if (name === "adult") phoneSignup.adult = field.checked;
+    else if (name === "accountCity") phoneSignup.city = field.value;
+    syncButtons();
+  });
+
+  document.getElementById("phone").addEventListener("change", event => {
+    const field = event.target;
+    if (field.name === "plan") sheets.at(-1).plan = field.value;
+    if (field.dataset.field === "persona") {
+      personaIndex = Number(field.value);
+      call = null;
+      renderApp();
+      app.querySelector('[data-field="persona"]').focus({ preventScroll: true });
     }
-    dossierExpanded = !dossierExpanded;
-    renderMatchesTab();
-  }
-
-  let selectedPlan = 'qtr';
-  let pendingWildcardName = null;
-
-  function openWildcardPursuit(firstName) {
-    if (persona === 'man_free') {
-      pendingWildcardName = firstName;
-      openPaywall(`Companion isn't 100% sure about ${firstName} — pursue this Close Call for $9 once, or unlock everything with Concierge.`, 'once');
-      return;
+    if (field.dataset.field === "paused" || field.dataset.field === "sms") {
+      state()[field.dataset.field] = field.checked;
+      renderApp();
+      app.querySelector(`[data-field="${field.dataset.field}"]`).focus({ preventScroll: true });
     }
-    setSurface('messages');
-    const body = document.getElementById('imsgBody');
-    body.innerHTML += `<div class="imsg-bubble imsg-in">Bold move — I sent your intro to ${firstName}'s Companion with a note on why you wanted to shoot your shot. I'll text you if it's mutual.</div>`;
-    body.scrollTop = body.scrollHeight;
-  }
-
-  function renderMatchesTab() {
-    const isWoman = persona === 'woman_free';
-    const isPaid = persona === 'man_paid';
-    const drop = currentDrop();
-    const matchName = drop.name;
-    const matchFirst = drop.first;
-    const matchSub = drop.sub;
-    const humanName = isWoman ? 'Liam, 30' : 'Clara, 29';
-    const humanImg = isWoman ? './profile-portraits/17-man-30.png' : './profile-portraits/12-woman-31.png';
-
-    const wildcard = isWoman
-      ? { name: 'Marcus, 33', first: 'Marcus', sub: 'Austin · Chef', img: './profile-portraits/19-man-33.png', score: '78%', note: 'Great banter, opposite work hours — Companion is on the fence.' }
-      : { name: 'Elena, 27', first: 'Elena', sub: 'Austin · Creative Director', img: './profile-portraits/08-woman-27.png', score: '79%', note: 'Sharp humor, but travels ~2 wks/mo — Companion isn’t 100% sure.' };
-
-    const expandedDossierHtml = (isWoman || isPaid) && dossierExpanded
-      ? `<div style="padding:0 2px 14px;display:flex;flex-direction:column;gap:8px;">
-          <div class="dossier-line"><strong>Why you clicked:</strong> ${drop.why ?? 'Both Twins traded dry jokes within two turns and aligned on wanting an intentional, low-drama relationship.'}</div>
-          <div class="dossier-line"><strong>Worth exploring:</strong> ${drop.consideration ?? `${matchFirst} travels ~1 week/month for work.`}</div>
-          <div class="dossier-line"><strong>Opener idea:</strong> ${drop.opener ?? '“My Twin says you have a controversial coffee order — spill.”'}</div>
-        </div>`
-      : ``;
-
-    const twinRowHtml = (isWoman || isPaid)
-      ? `<button class="list-row" style="padding:13px 2px;" onclick="handleTwinPreviewClick('${matchFirst}')">
-          <div>
-            <div class="list-row-label">Chat with ${matchFirst}'s Twin</div>
-            <div class="list-row-sub">8-turn vibe check before saying hi</div>
-          </div>
-          <span class="list-row-right">Preview ›</span>
-        </button>`
-      : ``;
-
-    document.getElementById('tab-matches').innerHTML = `
-      <div class="eyebrow" style="padding:0 2px;">Thursday Drop · High Confidence</div>
-
-      <!-- Balanced Editorial Portrait (Tap to Inspect Full Prospect Profile) -->
-      <div class="match-photo" style="border-radius:26px;height:316px;border:1px solid var(--hairline);flex-shrink:0;cursor:pointer;" onclick="openMatchProfile()">
-        <img class="match-photo-img" src="${drop.img}" alt="${matchName}" />
-        <div class="match-photo-top">
-          <span class="glass-chip">23h left</span>
-          <span class="pill-badge blue" style="font-size:10.5px;padding:4px 9px;">✓ Verified</span>
-        </div>
-        <div class="match-photo-bottom">
-          <div>
-            <div class="match-name">${matchName}</div>
-            <div class="match-sub">${matchSub} · Tap profile ›</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Combined Tappable Twin Chemistry Row + Clean Hairlines -->
-      <div style="display:flex;flex-direction:column;gap:10px;padding:0 2px;">
-        <div class="row-group">
-          <button class="list-row" style="padding:14px 2px;align-items:center;" onclick="handleChemistryTap('${matchFirst}')">
-            <div class="editorial-note" style="flex:1;padding-right:8px;">
-              <strong>${drop.score} Twin chemistry.</strong> ${drop.blurb}
-            </div>
-            <span style="font-size:20px;color:var(--ivory-60);line-height:1;flex-shrink:0;">${(isWoman || isPaid) && dossierExpanded ? '⌄' : '›'}</span>
-          </button>
-          ${expandedDossierHtml}
-          ${twinRowHtml}
-        </div>
-
-        <!-- Balanced Borderless Decision Row -->
-        <div style="display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:2px 0;">
-          <button class="btn" style="background:transparent;color:var(--ivory-60);padding:10px;" onclick="handlePass('${matchFirst}')">Pass</button>
-          <button class="btn" style="background:transparent;color:var(--ivory);font-weight:600;padding:10px;border-left:1px solid var(--hairline);border-radius:0;" onclick="handleInterested('${matchFirst}')">I'm Interested</button>
-        </div>
-      </div>
-
-      <!-- Companion's Close Calls (Uncertain Matches Men Can Pay to Pursue) -->
-      <div style="margin-top:8px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:0 2px 8px;">
-          <span class="eyebrow">Close Calls · Not 100% Sure</span>
-          <span style="font-size:11px;color:var(--ivory-40);">${isWoman ? 'Included' : (isPaid ? 'Included in Concierge' : 'Optional pursuit')}</span>
-        </div>
-        <div class="row-group">
-          <button class="list-row" onclick="openWildcardPursuit('${wildcard.first}')" style="padding:13px 2px;align-items:center;">
-            <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
-              <img src="${wildcard.img}" alt="${wildcard.name}" style="width:46px;height:46px;border-radius:14px;object-fit:cover;object-position:center 20%;border:1px solid var(--hairline);flex-shrink:0;" />
-              <div style="min-width:0;">
-                <div style="display:flex;align-items:baseline;gap:7px;">
-                  <span style="font-family:var(--font-display);font-size:23px;letter-spacing:-0.03em;line-height:1;">${wildcard.name}</span>
-                  <span style="font-size:11.5px;color:var(--ivory-60);">${wildcard.score} fit</span>
-                </div>
-                <div style="font-size:12px;color:var(--ivory-60);margin-top:4px;line-height:1.35;">${wildcard.note}</div>
-              </div>
-            </div>
-            <span class="list-row-right" style="color:var(--ivory);font-weight:500;">${isWoman ? 'View ›' : (isPaid ? 'Pursue ›' : '$9 ›')}</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Active Human Chats -->
-      <div style="margin-top:8px;">
-        <div class="eyebrow" style="padding:0 2px 8px;">Active Human Chats</div>
-        <div class="row-group">
-          <button class="list-row" onclick="openHumanChat('${humanName}')">
-            <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
-              <img src="${humanImg}" alt="${humanName}" style="width:42px;height:42px;border-radius:999px;object-fit:cover;object-position:center 20%;border:1px solid var(--hairline);flex-shrink:0;" />
-              <div style="min-width:0;">
-                <div style="font-family:var(--font-display);font-size:23px;letter-spacing:-0.03em;line-height:1;">${humanName}</div>
-                <div style="font-size:12px;color:var(--ivory-60);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">“Okay my Twin told me you have strong taco opinions.”</div>
-              </div>
-            </div>
-            <span class="list-row-right">›</span>
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderTwinTab() {
-    const isWoman = persona === 'woman_free';
-    const userName = isWoman ? 'Maya, 28' : 'Daniel, 31';
-
-    let membershipValue = '';
-    let membershipAction = '';
-    if (isWoman) {
-      membershipValue = `<span style="color:var(--ivory);">Complimentary</span>`;
-    } else if (persona === 'man_paid') {
-      membershipValue = `<span style="color:var(--ivory);">Concierge · 3 credits</span>`;
-    } else {
-      membershipValue = `<span class="pill-badge ivory" style="font-size:11px;padding:4px 10px;">Upgrade</span>`;
-      membershipAction = `onclick="openPaywall('Upgrade to Concierge for Twin previews, full dossiers, and voice/SMS coaching.')"`;
+    if (field.id === "sample-picker") {
+      Object.assign(onboarding(), { photos: Math.min(field.files.length, 6), samplePhotos: false });
+      rerenderTop();
     }
+  });
 
-    document.getElementById('tab-twin').innerHTML = `
-      <!-- Clean Identity + Active Toggle (No Box) -->
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px 6px;">
-        <div>
-          <div style="font-family:var(--font-display);font-size:32px;letter-spacing:-0.04em;line-height:1;">${userName}</div>
-          <div style="font-size:12.5px;color:var(--ivory-60);margin-top:4px;">${twinActive ? 'Twin active · Mingling in Austin' : 'Twin paused · Resting'}</div>
-        </div>
-        <button class="toggle-switch ${twinActive ? '' : 'off'}" onclick="twinActive=!twinActive;renderTwinTab();" aria-label="Toggle Twin"></button>
-      </div>
+  document.getElementById("phone").addEventListener("submit", event => {
+    if (event.target.dataset.form !== "chat") return;
+    event.preventDefault();
+    sendChat(sheets.at(-1).draft);
+  });
 
-      <!-- Single Primary Card: Public Twin Persona + Privacy Footer -->
-      <div class="panel-card" style="padding:18px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span class="eyebrow">Public Twin Persona</span>
-          <span style="font-size:11.5px;color:var(--ivory-60);">Approved</span>
-        </div>
-        <div class="panel-body" style="color:var(--ivory-80);font-size:14px;line-height:1.5;">
-          Warm, dry humor, direct communicator. Looking for an intentional long-term partner who loves good food, travel, and unhurried weekends.
-        </div>
-        <div class="tag-list" style="margin-top:12px;">
-          <span class="mini-tag">Dry humor</span><span class="mini-tag">Intentional</span><span class="mini-tag">Coffee nerd</span><span class="mini-tag">No smoking</span>
-        </div>
-        <div style="margin-top:15px;padding-top:13px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;gap:10px;">
-          <span style="font-size:11.5px;color:var(--ivory-60);">🔒 Private Memory is isolated</span>
-          <button class="glass-pill-sm" style="padding:6px 12px;" onclick="handleTwinPreviewClick('${userName.split(',')[0]}')">Test-chat Twin</button>
-        </div>
-      </div>
-
-      <!-- Clean Hairline Settings Rows (No Stacked Boxes) -->
-      <div class="row-group" style="margin-top:6px;">
-        <button class="list-row" onclick="setSurface('messages')">
-          <div>
-            <div class="list-row-label">Companion in Messages</div>
-            <div class="list-row-sub">+1 (512) 555-0194 · Connected</div>
-          </div>
-          <span class="list-row-right">Open ›</span>
-        </button>
-
-        <button class="list-row" onclick="switchTab('companion-voice')">
-          <div>
-            <div class="list-row-label">Recalibrate by Voice</div>
-            <div class="list-row-sub">Talk to your Companion to tune your Twin</div>
-          </div>
-          <span class="list-row-right">Call ›</span>
-        </button>
-
-        <div class="list-row" style="${membershipAction ? 'cursor:pointer;' : 'cursor:default;'}" ${membershipAction}>
-          <div>
-            <div class="list-row-label">Membership</div>
-            <div class="list-row-sub">${isWoman ? 'Founding Member · $0' : (persona === 'man_paid' ? '$39/mo · Auto-refunds on pass' : 'Free · 1 weekly drop')}</div>
-          </div>
-          <span class="list-row-right">${membershipValue}</span>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderMessages() {
-    const isWoman = persona === 'woman_free';
-    const isPaid = persona === 'man_paid';
-    const name = isWoman ? 'Maya' : 'Daniel';
-    const drop = currentDrop();
-    const slug = drop.first.toLowerCase();
-
-    const welcomeText = isWoman
-      ? `Hey ${name} — it's your Flirty Companion. You're in, and your Founding Membership is complimentary on us. No subscriptions, no upsells.`
-      : (isPaid
-        ? `Hey ${name} — your Flirty Concierge is active (3 refundable intro credits ready). I'll text you here every Thursday when your Twin finds someone worth meeting.`
-        : `Hey ${name} — your Twin is live in Austin. I'll text you here every Thursday when your Twin clicks with someone.`);
-
-    document.getElementById('imsgBody').innerHTML = `
-      <div class="imsg-timestamp">Yesterday 6:12 PM</div>
-      <div class="imsg-bubble imsg-in">${welcomeText}</div>
-      <div class="imsg-bubble imsg-out">Saved your contact!</div>
-      <div class="imsg-timestamp">Today 7:00 PM</div>
-      <div class="imsg-bubble imsg-in">Thursday drop — your Twin clicked with ${drop.name} on ${drop.hook ?? 'dry humor and slow Sundays'}. You have 24 hours to take a look:</div>
-      <div class="imsg-link-card" onclick="setSurface('app');switchTab('matches');">
-        <div class="imsg-link-hero" style="position:relative;overflow:hidden;">
-          <img src="${drop.img}" alt="${drop.name}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:0.72;" />
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.18) 100%);"></div>
-          <span style="position:relative;z-index:2;font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.9;">${drop.score} Twin Chemistry · 24h Window</span>
-          <div style="position:relative;z-index:2;">
-            <div style="font-family:var(--font-display);font-size:28px;letter-spacing:-0.03em;line-height:1;">${drop.name}</div>
-            <div style="font-size:11.5px;opacity:0.85;margin-top:3px;">${drop.sub}</div>
-          </div>
-        </div>
-        <div class="imsg-link-meta">
-          <div>
-            <div style="font-size:13px;font-weight:500;color:var(--ivory);">Open Match Dossier & Twin</div>
-            <div style="font-size:11px;color:var(--ivory-60);">flirty.app/m/${slug}</div>
-          </div>
-          <span style="font-size:11px;font-weight:600;color:var(--ivory);">Open →</span>
-        </div>
-      </div>
-    `;
-  }
-
-  function sendSmsCustom() {
-    const inp = document.getElementById('smsInput');
-    if (!inp.value.trim()) return;
-    sendSms(inp.value.trim());
-    inp.value = '';
-  }
-
-  function sendSms(text) {
-    const body = document.getElementById('imsgBody');
-    body.innerHTML += `<div class="imsg-bubble imsg-out">${text}</div>`;
-    let reply = '';
-    if (text.toLowerCase().includes('update my twin')) {
-      reply = `Drafted a Twin update adding “loves travel”. Tap to approve in-app: <a href="#" style="color:var(--imsg-blue);font-weight:600;" onclick="setSurface('app');switchTab('twin');return false;">flirty.app/twin/review</a>`;
-    } else if (persona === 'man_free') {
-      reply = `Keep it warm and specific — e.g., “Still thinking about that cortado, when’s round two?” For full date debriefs and ongoing coaching, upgrade anytime: <a href="#" style="color:var(--imsg-blue);font-weight:600;" onclick="setSurface('app');switchTab('matches');openPaywall('Unlock unlimited voice & SMS dating coaching.');return false;">flirty.app/concierge</a>`;
-    } else {
-      reply = `Keep it warm and reference a real moment — e.g., “Still thinking about that cortado and your Austin taco take. Round two Thursday?” Want to call in-app to debrief?`;
+  layers.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeSheet();
     }
-    setTimeout(() => {
-      body.innerHTML += `<div class="imsg-bubble imsg-in">${reply}</div>`;
-      body.scrollTop = body.scrollHeight;
-    }, 240);
-  }
+  });
 
-  function handleTwinPreviewClick(name) {
-    if (persona === 'man_free' && freeTrialUsed) {
-      openPaywall(`You’ve used your complimentary Twin preview. Upgrade to Concierge to vibe-check ${name}’s Twin before saying hi.`);
-      return;
+  build.addEventListener("change", () => {
+    sheets.length = 0;
+    layers.replaceChildren();
+    updateFocusScope();
+    call = null;
+    renderApp(false);
+    if (build.value === "onboarding") {
+      openSheet("onboarding");
+      build.focus({ preventScroll: true });
     }
-    if (persona === 'man_free' && !freeTrialUsed) {
-      freeTrialUsed = true;
-      renderMatchesTab();
-    }
-    twinTurns = 1;
-    document.getElementById('twinChatTitle').textContent = `${name}'s Digital Twin`;
-    document.getElementById('turnCounter').textContent = `Turn ${twinTurns} of 8`;
-    document.getElementById('twinChatBody').innerHTML = `
-      <div class="msg-row agent">
-        <span class="msg-meta">${name}'s Twin · AI Preview</span>
-        <div class="bubble">Hey — I'm ${name}'s Digital Twin. Our Twins already hit it off. Ask me anything about my vibe, weekends, or what I'm looking for.</div>
-      </div>
-    `;
-    document.getElementById('twinPreviewOverlay').classList.add('open');
-  }
+  });
 
-  function sendTwinCustom() {
-    const inp = document.getElementById('twinChatInput');
-    if (!inp.value.trim()) return;
-    sendTwinMsg(inp.value.trim());
-    inp.value = '';
-  }
-
-  function sendTwinMsg(text) {
-    const body = document.getElementById('twinChatBody');
-    if (twinTurns >= 8) {
-      body.innerHTML += `<div class="msg-row agent"><div class="bubble">That’s our 8-turn preview limit — tap below if you’d like to meet the real person.</div></div>`;
-      body.scrollTop = body.scrollHeight;
-      return;
-    }
-    twinTurns++;
-    document.getElementById('turnCounter').textContent = `Turn ${twinTurns} of 8`;
-    body.innerHTML += `<div class="msg-row user"><div class="bubble">${text}</div></div>`;
-    let reply = `A great Sunday is a late espresso, a long walk, and cooking something ambitious with music on.`;
-    if (text.toLowerCase().includes('live') || text.toLowerCase().includes('phone')) {
-      reply = `Nice try — I’m a Digital Twin, so I never share private details or contact info. You’ll have to earn that over coffee with the real me.`;
-    } else if (text.toLowerCase().includes('dealbreaker')) {
-      reply = `Treating dating like a game. Warmth and follow-through go a long way.`;
-    }
-    setTimeout(() => {
-      body.innerHTML += `<div class="msg-row agent"><span class="msg-meta">AI Digital Twin</span><div class="bubble">${reply}</div></div>`;
-      body.scrollTop = body.scrollHeight;
-    }, 240);
-  }
-
-  function requestRealIntro() {
-    closeOverlay('twinPreviewOverlay');
-    handleInterested(currentDrop().first);
-  }
-
-  function handleInterested(name) {
-    if (persona === 'man_free') {
-      openPaywall(`You’ve used your free outbound intro this month. Send your intro to ${name} with Concierge (credit auto-refunds if not mutual).`);
-      return;
-    }
-    setSurface('messages');
-    const body = document.getElementById('imsgBody');
-    body.innerHTML += `<div class="imsg-bubble imsg-in">Done — I let ${name}'s Companion know you're interested. ${persona === 'man_paid' ? 'If it isn’t mutual, your intro credit refunds automatically.' : 'I’ll text you the moment it’s mutual.'}</div>`;
-    body.scrollTop = body.scrollHeight;
-  }
-
-  function handlePass(name) {
-    dropIndex++;
-    dossierExpanded = false;
-    renderMatchesTab();
-    renderMessages();
-    renderCompanionVoiceTab();
-  }
-
-  function openHumanChat(name) {
-    document.getElementById('humanChatTitle').textContent = name;
-    document.getElementById('humanChatOverlay').classList.add('open');
-  }
-  function sendHumanCustom() {
-    const inp = document.getElementById('humanChatInput');
-    if (!inp.value.trim()) return;
-    sendHumanReply(inp.value.trim());
-    inp.value = '';
-  }
-  function sendHumanReply(text) {
-    const body = document.getElementById('humanChatBody');
-    body.innerHTML += `<div class="msg-row user"><div class="bubble">${text}</div></div>`;
-    body.scrollTop = body.scrollHeight;
-  }
-
-  function openVoiceOnboarding() { document.getElementById('voiceOverlay').classList.add('open'); }
-  function closeOverlay(id) { document.getElementById(id).classList.remove('open'); }
-  function openPaywall(reason, defaultPlan = 'qtr') {
-    if (reason) document.getElementById('paywallReason').textContent = reason;
-    if (defaultPlan !== 'once') pendingWildcardName = null;
-    selectPlan(defaultPlan);
-    document.getElementById('paywallBackdrop').classList.add('open');
-  }
-  function closePaywall() { document.getElementById('paywallBackdrop').classList.remove('open'); }
-  function selectPlan(plan) {
-    selectedPlan = plan;
-    ['once', 'qtr', 'mo'].forEach(p => {
-      document.getElementById('plan-' + p).classList.toggle('selected', p === plan);
-    });
-    const cta = document.getElementById('paywallCtaBtn');
-    if (plan === 'once') {
-      cta.textContent = pendingWildcardName ? `Pay $9 · Pursue ${pendingWildcardName}` : 'Pay $9 · One-Time Pursuit';
-    } else if (plan === 'mo') {
-      cta.textContent = 'Continue · $39/mo';
-    } else {
-      cta.textContent = 'Continue · $99 / 3 Months';
-    }
-  }
-  function activateConcierge() {
-    closePaywall();
-    if (selectedPlan === 'once') {
-      const target = pendingWildcardName || currentDrop().first;
-      setSurface('messages');
-      const body = document.getElementById('imsgBody');
-      body.innerHTML += `<div class="imsg-bubble imsg-in">Payment confirmed ($9) — I sent your intro to ${target}'s Companion. If it isn’t mutual within 48h, your $9 refunds automatically.</div>`;
-      body.scrollTop = body.scrollHeight;
-      return;
-    }
-    setPersona('man_paid');
-  }
-
-  let profilePhotoIndex = 0;
-
-  function openMatchProfile() {
-    profilePhotoIndex = 0;
-    renderMatchProfileOverlay();
-    document.getElementById('matchProfileOverlay').classList.add('open');
-  }
-
-  function stepProfilePhoto(delta) {
-    const drop = currentDrop();
-    const len = (drop.photos && drop.photos.length) ? drop.photos.length : 1;
-    if (len <= 1) return;
-    profilePhotoIndex = (profilePhotoIndex + delta + len) % len;
-    renderMatchProfileOverlay();
-  }
-
-  function renderMatchProfileOverlay() {
-    const drop = currentDrop();
-    const isWoman = persona === 'woman_free';
-    const isPaid = persona === 'man_paid';
-    const photos = drop.photos && drop.photos.length ? drop.photos : [drop.img];
-    const hasMultiplePhotos = photos.length > 1;
-    const currentPhoto = photos[profilePhotoIndex % photos.length];
-
-    const barsHtml = hasMultiplePhotos
-      ? `<div class="photo-bars">${photos.map((_, i) => `<div class="photo-bar ${i === (profilePhotoIndex % photos.length) ? 'active' : ''}"></div>`).join('')}</div>`
-      : ``;
-    const tapZonesHtml = hasMultiplePhotos
-      ? `<div class="photo-tap-zones">
-          <div onclick="stepProfilePhoto(-1)" title="Previous photo"></div>
-          <div onclick="stepProfilePhoto(1)" title="Next photo"></div>
-        </div>`
-      : ``;
-
-    document.getElementById('matchProfileOverlay').innerHTML = `
-      <div style="flex:1;overflow-y:auto;padding-bottom:112px;">
-        <!-- Full-Bleed Tinder-Style Portrait (Carousel bars appear only when 2+ photos exist) -->
-        <div class="profile-photo-stage">
-          <img src="${currentPhoto}" alt="${drop.name}" />
-          ${barsHtml}
-          ${tapZonesHtml}
-          <button class="back-btn" style="position:absolute;top:${hasMultiplePhotos ? '66px' : '56px'};left:16px;z-index:7;" onclick="closeOverlay('matchProfileOverlay')">↓</button>
-          <span class="glass-chip" style="position:absolute;top:${hasMultiplePhotos ? '69px' : '59px'};right:16px;z-index:7;">23h left</span>
-          <div style="position:absolute;left:20px;right:20px;bottom:18px;z-index:6;display:flex;justify-content:space-between;align-items:flex-end;">
-            <div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span class="match-name" style="font-size:40px;">${drop.name}</span>
-                <span class="pill-badge blue" style="font-size:10px;padding:3px 7px;">✓</span>
-              </div>
-              <div class="match-sub" style="font-size:13px;">${drop.sub}</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Scrollable Tinder-Style Profile Details -->
-        <div style="padding:18px 20px 24px;display:flex;flex-direction:column;gap:18px;">
-          <div>
-            <div class="eyebrow" style="margin-bottom:8px;">About ${drop.first}</div>
-            <div class="editorial-note">
-              ${drop.about ?? 'Big on slow Sunday mornings, good espresso, and people who say what they mean. Looking for an actual partner to cook with, travel with, and laugh at ourselves along the way.'}
-            </div>
-          </div>
-
-          <div class="row-group">
-            <button class="list-row" style="padding:14px 2px;align-items:center;" onclick="handleChemistryTap('${drop.first}')">
-              <div class="editorial-note" style="flex:1;padding-right:8px;">
-                <strong>${drop.score} Twin chemistry.</strong> ${drop.blurb}
-              </div>
-              <span style="font-size:20px;color:var(--ivory-60);line-height:1;">›</span>
-            </button>
-            <div class="list-row" style="cursor:default;padding:12px 2px;">
-              <div>
-                <div class="list-row-label">Intent</div>
-                <div class="list-row-sub">Long-term relationship · Intentional</div>
-              </div>
-            </div>
-            <div class="list-row" style="cursor:default;padding:12px 2px;">
-              <div>
-                <div class="list-row-label">Basics</div>
-                <div class="list-row-sub">Austin, TX · Non-smoker · Social drinker</div>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div class="eyebrow" style="margin-bottom:8px;">Interests & Vibe</div>
-            <div class="tag-list" style="margin-top:0;">
-              ${(drop.interests ?? ['Dry humor', 'Slow Sundays', 'Architecture', 'Espresso', 'Film photography', 'Travel']).map(interest => `<span class="mini-tag">${interest}</span>`).join('')}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Floating Tinder-Style Bottom Action Dock -->
-      <div class="profile-floating-dock">
-        <button class="p-dock-btn" onclick="closeOverlay('matchProfileOverlay');handlePass('${drop.first}');" title="Pass">✕</button>
-        ${(isWoman || isPaid) ? `<button class="p-dock-btn twin-sm" onclick="closeOverlay('matchProfileOverlay');handleTwinPreviewClick('${drop.first}');" title="Chat with Twin">✦</button>` : ``}
-        <button class="p-dock-btn like" onclick="closeOverlay('matchProfileOverlay');handleInterested('${drop.first}');" title="I'm Interested">♡</button>
-      </div>
-    `;
-  }
-
-  function renderAll() {
-    renderMessages();
-    renderHeaderBadge();
-    renderCompanionVoiceTab();
-    renderMatchesTab();
-    renderTwinTab();
-    syncChromeTheme();
-  }
-
-  setSurface('app');
-  switchTab('companion-voice');
-  renderAll();
+  renderApp(false);
 </script>
 </body>
 </html>
